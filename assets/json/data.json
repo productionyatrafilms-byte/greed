@@ -20,6 +20,7 @@
     "num.2": "2",
     "num.3": "3",
     "num.4": "4",
+    "back":"Back",
     "completed":"Level completed",
     "slide-1.1": "Greed is when you always want more and more of something, even if you already have enough",
     "slide-1.2": "It's like having a big plate of your favourite cookies and still wanting the whole box. ",
@@ -38,9 +39,7 @@
     "slide-4.1": "Gratitude: Practice gratitude by being thankful for what you have.",
     "slide-4.2": "Share: You can share your toys, snacks, and time with your friends and family. Sharing is like spreading happiness, and it makes your relationships stronger.",
     "slide-4.3": "kindness: Getting involved in acts of kindness, like volunteering or donating, brings joy and reduces greed. It's a secret to happiness: when you give, you receive something special in return.",
-    "slide-4.4": "contentful: It's great to be content with what you have and find joy in experiences and friends, rather than just stuff. Embrace the happiness in the little moments!",
-    "slide-4.5": "Treating ill Animals",
-    "slide-4.6": "Helping ill Patients"
+    "slide-4.4": "contentful: It's great to be content with what you have and find joy in experiences and friends, rather than just stuff. Embrace the happiness in the little moments!"
   },
 
   "Hindi": {
@@ -64,6 +63,7 @@
     "num.2": "२",
     "num.3": "३",
     "num.4": "४",
+    "back": "वापस",
     "completed": "स्तर पूर्ण हुआ",
     "slide-1.1": "लालच उस अवस्था को कहते हैं, जिसमें किसी चीज के पर्याप्त मात्रा में मिलने के बाद भी आप उसे और अधिक चाहते हैं।",
     "slide-1.2": "यह ऐसा है जैसे आपके पास अपनी पसंदीदा मिठाइयों से भरी एक बड़ी प्लेट हो, फिर भी आपका मन पूरा डिब्बा पाने का हो।",
@@ -108,6 +108,7 @@
     "num.2": "૨",
     "num.3": "૩",
     "num.4": "૪",
+    "back": "પાછળ",
     "completed": "સ્તર પૂર્ણ થયું",
     "slide-1.1": "લોભ એવી અવસ્થા છે જેમાં કોઈ વસ્તુ પૂરતી માત્રામાં મળી ગયા પછી પણ તમે તેને વધુ ને વધુ મેળવવાની ઇચ્છા રાખો છો.",
     "slide-1.2": "તે એવું છે કે તમારી પાસે મનપસંદ મીઠાઈઓથી ભરેલી મોટી પ્લેટ હોવા છતાં પણ તમારું મન આખો ડબ્બો મેળવવા માટે લલચાય.",
