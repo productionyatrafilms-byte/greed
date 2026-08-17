@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-lang-key="title"></title>
+
+    <link rel="stylesheet" href="./assets/css/globle.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body>
+
+    <!-- <a class="home-button home-btn" href="index.html">
+        <img src="./assets/images/home-btn.png" alt="" />
+    </a> -->
+
+    <div class="language-container">
+        <div class="english active"><span>E</span></div>
+        <div class="hindi"><span>H</span></div>
+        <div class="gujrati"><span>G</span></div>
+    </div>
+
+    <a href="index.html" class="back">
+        <img src="./assets/images/back-btn.png" alt="Back">
+    </a>
+
+    <main>
+
+        <img
+            class="lable"
+            src="./assets/images/lable-1.png"
+            alt=""
+        >
+
+        <div class="container">
+            <div class="box">
+
+                <img
+                    class="box-img"
+                    src="./assets/images/box.png"
+                    alt=""
+                />
+
+                <a
+                    href="what-is-greed.html"
+                    class="play-btn"
+                >
+                    <img
+                        src="./assets/images/play-btn.png"
+                        alt=""
+                    />
+
+                    <span data-lang-key="play"></span>
+                </a>
+
+                <div class="sub-container">
+
+                    <div class="page-title">
+                        <span data-lang-key="title"></span>
+                    </div>
+
+                    <img
+                        class="boy"
+                        src="./assets/images/boy.png"
+                        alt=""
+                    />
+
+                </div>
+
+            </div>
+        </div>
+
+        <a
+            class="topic topic-1"
+            href="what-is-greed.html"
+        >
+            <img
+                src="./assets/images/topic.png"
+                alt=""
+            >
+
+            <div class="text">
+
+                <div
+                    class="num"
+                    data-lang-key="num-1"
+                ></div>
+
+                <div
+                    class="title"
+                    data-lang-key="title-1"
+                ></div>
+
+            </div>
+        </a>
+
+        <a
+            class="topic topic-2"
+            href="what-are-we-greedy-for.html"
+        >
+            <img
+                src="./assets/images/topic.png"
+                alt=""
+            >
+
+            <div class="text">
+
+                <div
+                    class="num"
+                    data-lang-key="num-2"
+                ></div>
+
+                <div
+                    class="title"
+                    data-lang-key="title-2"
+                ></div>
+
+            </div>
+        </a>
+
+        <a
+            class="topic topic-3"
+            href="disadvantages.html"
+        >
+            <img
+                src="./assets/images/topic.png"
+                alt=""
+            >
+
+            <div class="text">
+
+                <div
+                    class="num"
+                    data-lang-key="num-3"
+                ></div>
+
+                <div
+                    class="title"
+                    data-lang-key="title-3"
+                ></div>
+
+            </div>
+        </a>
+
+        <a
+            class="topic topic-4"
+            href="how-to-overcome.html"
+        >
+            <img
+                src="./assets/images/topic.png"
+                alt=""
+            >
+
+            <div class="text">
+
+                <div
+                    class="num"
+                    data-lang-key="num-4"
+                ></div>
+
+                <div
+                    class="title"
+                    data-lang-key="title-4"
+                ></div>
+
+            </div>
+        </a>
+
+    </main>
+
+    <script src="./assets/js/app.js"></script>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+
+            /* =====================================================
+               AUDIO FILES
+            ===================================================== */
+
+            const pageLoadAudio = new Audio(
+                "./assets/audio/game-start.mp3"
+            );
+
+            const backButtonAudio = new Audio(
+                "./assets/audio/back-btn.mp3"
+            );
+
+            const topicAudio = new Audio(
+                "./assets/audio/topic.mp3"
+            );
+
+            const playButtonAudio = new Audio(
+                "./assets/audio/game-start-button.mp3"
+            );
+
+            pageLoadAudio.preload = "auto";
+            backButtonAudio.preload = "auto";
+            topicAudio.preload = "auto";
+            playButtonAudio.preload = "auto";
+
+            /* =====================================================
+               PAGE-LOAD AUDIO
+               Plays only during page load.
+               It will never play from a click.
+
+               Browsers block autoplay-with-sound unless it starts
+               from a user gesture. To guarantee this plays on load
+               (even with no prior click on this document), we start
+               it muted -- muted autoplay is always allowed -- then
+               unmute right after playback successfully begins.
+            ===================================================== */
+
+            let pageLoadAudioStarted = false;
+
+            function markPageLoadAudioStarted() {
+                pageLoadAudioStarted = true;
+
+                document.removeEventListener(
+                    "pointerdown",
+                    playPageLoadAudioUnmuted
+                );
+                document.removeEventListener(
+                    "keydown",
+                    playPageLoadAudioUnmuted
+                );
+            }
+
+            /*
+             * Guaranteed fallback: browsers will not autoplay
+             * audio with sound before the user has interacted
+             * with the page at all (this is a browser policy,
+             * not something script can override). So the moment
+             * the user makes ANY first interaction anywhere on
+             * the page -- click, tap, or key press -- start the
+             * sound immediately, unmuted, from the beginning.
+             */
+
+            function playPageLoadAudioUnmuted() {
+                if (pageLoadAudioStarted) {
+                    return;
+                }
+
+                markPageLoadAudioStarted();
+
+                pageLoadAudio.muted = false;
+                pageLoadAudio.currentTime = 0;
+
+                pageLoadAudio.play().catch(function (error) {
+                    console.log(
+                        "Page-load audio fallback play failed:",
+                        error
+                    );
+                });
+            }
+
+            document.addEventListener(
+                "pointerdown",
+                playPageLoadAudioUnmuted
+            );
+            document.addEventListener(
+                "keydown",
+                playPageLoadAudioUnmuted
+            );
+
+            /*
+             * Best-effort attempt: if the browser inherited user
+             * activation from a click-driven navigation (as
+             * happens when arriving here via the play-btn on the
+             * previous page), this succeeds immediately and the
+             * fallback listeners above simply never fire.
+             */
+
+            function attemptImmediatePageLoadAudio() {
+                pageLoadAudio.currentTime = 0;
+
+                const pageLoadPlayPromise = pageLoadAudio.play();
+
+                if (pageLoadPlayPromise !== undefined) {
+                    pageLoadPlayPromise
+                        .then(function () {
+                            markPageLoadAudioStarted();
+                        })
+                        .catch(function (error) {
+                            /*
+                             * Blocked -- expected on a fresh load
+                             * with no prior interaction. The
+                             * pointerdown/keydown listeners above
+                             * will start it on first interaction.
+                             */
+                            console.log(
+                                "Page-load audio autoplay was blocked, waiting for first interaction:",
+                                error
+                            );
+                        });
+                }
+            }
+
+            attemptImmediatePageLoadAudio();
+
+            /* =====================================================
+               NAVIGATION CONTROL
+            ===================================================== */
+
+            let isNavigating = false;
+
+            function navigateAfterAudio(event, audio) {
+                event.preventDefault();
+
+                if (isNavigating) {
+                    return;
+                }
+
+                isNavigating = true;
+
+                const clickedLink = event.currentTarget;
+                const destination = clickedLink.href;
+
+                /*
+                 * Stop page-load audio before playing button audio.
+                 */
+
+                pageLoadAudio.pause();
+                pageLoadAudio.currentTime = 0;
+                markPageLoadAudioStarted();
+
+                audio.pause();
+                audio.currentTime = 0;
+
+                let navigationFinished = false;
+                let fallbackTimer;
+
+                function navigate() {
+                    if (navigationFinished) {
+                        return;
+                    }
+
+                    navigationFinished = true;
+                    clearTimeout(fallbackTimer);
+
+                    window.location.href = destination;
+                }
+
+                /*
+                 * Navigate after button audio finishes.
+                 */
+
+                audio.addEventListener(
+                    "ended",
+                    navigate,
+                    { once: true }
+                );
+
+                audio.addEventListener(
+                    "error",
+                    navigate,
+                    { once: true }
+                );
+
+                /*
+                 * Fallback navigation if the audio fails
+                 * or takes too long to load.
+                 */
+
+                fallbackTimer = setTimeout(function () {
+                    navigate();
+                }, 2000);
+
+                const playPromise = audio.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.catch(function () {
+                        navigate();
+                    });
+                }
+            }
+
+            /* =====================================================
+               BACK BUTTON AUDIO
+            ===================================================== */
+
+            const backButton = document.querySelector(".back");
+
+            if (backButton) {
+                backButton.addEventListener(
+                    "click",
+                    function (event) {
+                        navigateAfterAudio(
+                            event,
+                            backButtonAudio
+                        );
+                    }
+                );
+            }
+
+            /* =====================================================
+               TOPIC AUDIO
+            ===================================================== */
+
+            const topicButtons =
+                document.querySelectorAll(".topic");
+
+            topicButtons.forEach(function (topicButton) {
+                topicButton.addEventListener(
+                    "click",
+                    function (event) {
+                        navigateAfterAudio(
+                            event,
+                            topicAudio
+                        );
+                    }
+                );
+            });
+
+            /* =====================================================
+               PLAY BUTTON AUDIO
+            ===================================================== */
+
+            const playButton =
+                document.querySelector(".play-btn");
+
+            if (playButton) {
+                playButton.addEventListener(
+                    "click",
+                    function (event) {
+                        navigateAfterAudio(
+                            event,
+                            playButtonAudio
+                        );
+                    }
+                );
+            }
+
+            /* =====================================================
+               INTRO REVEAL ANIMATION
+            ===================================================== */
+
+            setTimeout(function () {
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () {
+                        document.body.classList.add(
+                            "revealed"
+                        );
+                    });
+                });
+            }, 500);
+
+        });
+    </script>
+
+</body>

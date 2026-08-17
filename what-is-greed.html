@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title data-lang-key="title-1"></title>
+
+    <link
+        rel="stylesheet"
+        href="./assets/css/globle.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="./assets/css/what-is-greed.css"
+    >
+</head>
+
+<body>
+
+    <!-- Home button -->
+
+    <a class="home-btn" href="index.html">
+        <img
+            src="./assets/images/home.png"
+            alt="Home"
+        >
+    </a>
+
+    <!-- Pages menu -->
+
+    <div class="pages">
+
+        <a
+            href="what-are-we-greedy-for.html"
+            class="page page-1"
+        >
+            <div
+                class="num"
+                data-lang-key="num.2"
+            ></div>
+
+            <div
+                class="topic"
+                data-lang-key="cont"
+            ></div>
+        </a>
+
+        <a
+            href="disadvantages.html"
+            class="page page-2"
+        >
+            <div
+                class="num"
+                data-lang-key="num.3"
+            ></div>
+
+            <div
+                class="topic"
+                data-lang-key="cont"
+            ></div>
+        </a>
+
+        <a
+            href="how-to-overcome.html"
+            class="page page-3"
+        >
+            <div
+                class="num"
+                data-lang-key="num.4"
+            ></div>
+
+            <div
+                class="topic"
+                data-lang-key="cont"
+            ></div>
+        </a>
+
+    </div>
+
+    <!-- Language switcher -->
+
+    <div class="language-container">
+
+        <div class="english active">
+            <span>E</span>
+        </div>
+
+        <div class="hindi">
+            <span>H</span>
+        </div>
+
+        <div class="gujrati">
+            <span>G</span>
+        </div>
+
+    </div>
+
+    <!-- Page title -->
+
+    <div class="page-title">
+
+        <span
+            class="num"
+            data-lang-key="num-1"
+        ></span>
+
+        <span
+            class="text"
+            data-lang-key="title-1"
+        ></span>
+
+    </div>
+
+    <!-- Boy -->
+
+    <main>
+        <img
+            class="boy"
+            src="./assets/images/boy-1.png"
+            alt=""
+        >
+    </main>
+
+    <!-- Scene 1 -->
+
+    <div class="scene-content scene-content-1">
+
+        <div class="scene-box">
+
+            <img
+                class="box-cap"
+                src="./assets/images/box-cap.png"
+                alt=""
+            >
+
+            <video
+                src="./assets/videos/1/1.mp4"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+            ></video>
+
+            <img
+                class="box-container"
+                src="./assets/images/box-container.png"
+                alt=""
+            >
+
+        </div>
+
+        <div class="scene-text">
+            <div data-lang-key="slide-1.1">
+                Your first scene content here
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scene 2 -->
+
+    <div class="scene-content scene-content-2">
+
+        <div class="scene-box">
+
+            <img
+                class="box-cap"
+                src="./assets/images/box-cap.png"
+                alt=""
+            >
+
+            <video
+                src="./assets/videos/1/2.mp4"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+            ></video>
+
+            <img
+                class="box-container"
+                src="./assets/images/box-container.png"
+                alt=""
+            >
+
+        </div>
+
+        <div class="scene-text">
+            <div data-lang-key="slide-1.2">
+                Your second scene content here
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation buttons -->
+
+    <img
+        class="scene-nav-btn scene-nav-prev"
+        src="./assets/images/prev-btn.png"
+        alt="Previous"
+    >
+
+    <img
+        class="scene-nav-btn scene-nav-next"
+        src="./assets/images/next-btn.png"
+        alt="Next"
+    >
+
+    <!-- Clickable progress bar -->
+
+    <div class="scene-progress">
+
+        <span
+            class="scene-dot scene-dot-1"
+            data-scene="1"
+        ></span>
+
+        <div class="scene-progress-track">
+            <div class="scene-progress-fill"></div>
+        </div>
+
+        <span
+            class="scene-dot scene-dot-2"
+            data-scene="2"
+        ></span>
+
+    </div>
+
+    <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/what-is-greed.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* =====================================================
+               AUDIO FILES
+            ===================================================== */
+
+            const navigationAudio = new Audio(
+                "./assets/audio/nav-btn.mp3"
+            );
+
+            const swimmingAudio = new Audio(
+                "./assets/audio/swimming.mp3"
+            );
+
+            const homeButtonAudio = new Audio(
+                "./assets/audio/pop.mp3"
+            );
+
+            navigationAudio.preload = "auto";
+            swimmingAudio.preload = "auto";
+            homeButtonAudio.preload = "auto";
+
+            /*
+             * Swimming audio should continue while the boy moves.
+             * Change this to true only when swimming.mp3 is designed
+             * as a continuously looping sound.
+             */
+
+            swimmingAudio.loop = false;
+
+            /* =====================================================
+               GENERAL AUDIO FUNCTION
+            ===================================================== */
+
+            function playAudio(audio) {
+                audio.pause();
+                audio.currentTime = 0;
+
+                const playPromise = audio.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.catch(function (error) {
+                        console.log(
+                            "Audio could not play:",
+                            error
+                        );
+                    });
+                }
+            }
+
+            /* =====================================================
+               NAVIGATION BUTTON AUDIO
+            ===================================================== */
+
+            const navigationButtons =
+                document.querySelectorAll(".scene-nav-btn");
+
+            navigationButtons.forEach(function (button) {
+                button.addEventListener(
+                    "click",
+                    function () {
+                        playAudio(navigationAudio);
+                    }
+                );
+            });
+
+            /*
+             * The progress dots also navigate between scenes.
+             * They use the same navigation audio.
+             */
+
+            const progressDots =
+                document.querySelectorAll(".scene-dot");
+
+            progressDots.forEach(function (dot) {
+                dot.addEventListener(
+                    "click",
+                    function () {
+                        playAudio(navigationAudio);
+                    }
+                );
+            });
+
+            /* =====================================================
+               BOY MOVEMENT AUDIO
+            ===================================================== */
+
+            const boy = document.querySelector(".boy");
+
+            let swimmingAudioStarted = false;
+            let swimmingResetTimer = null;
+
+            function startSwimmingAudio() {
+
+                /*
+                 * Prevent transitionrun from playing the same audio
+                 * several times when multiple CSS properties such
+                 * as left, bottom or transform change together.
+                 */
+
+                if (swimmingAudioStarted) {
+                    return;
+                }
+
+                swimmingAudioStarted = true;
+
+                playAudio(swimmingAudio);
+
+                clearTimeout(swimmingResetTimer);
+
+                swimmingResetTimer = setTimeout(function () {
+                    swimmingAudioStarted = false;
+                }, 200);
+            }
+
+            function stopSwimmingAudio() {
+                swimmingAudio.pause();
+                swimmingAudio.currentTime = 0;
+
+                swimmingAudioStarted = false;
+
+                clearTimeout(swimmingResetTimer);
+            }
+
+            if (boy) {
+
+                /*
+                 * Fires as soon as a CSS transition of the boy starts.
+                 */
+
+                boy.addEventListener(
+                    "transitionrun",
+                    startSwimmingAudio
+                );
+
+                /*
+                 * Stops the swimming audio when the boy finishes moving.
+                 */
+
+                boy.addEventListener(
+                    "transitionend",
+                    stopSwimmingAudio
+                );
+
+                boy.addEventListener(
+                    "transitioncancel",
+                    stopSwimmingAudio
+                );
+
+                /*
+                 * Also supports CSS keyframe animations.
+                 */
+
+                boy.addEventListener(
+                    "animationstart",
+                    startSwimmingAudio
+                );
+
+                boy.addEventListener(
+                    "animationend",
+                    stopSwimmingAudio
+                );
+
+                boy.addEventListener(
+                    "animationcancel",
+                    stopSwimmingAudio
+                );
+            }
+
+            /* =====================================================
+               HOME BUTTON AUDIO
+            ===================================================== */
+
+            const homeButton =
+                document.querySelector(".home-btn");
+
+            let homeNavigationStarted = false;
+
+            if (homeButton) {
+                homeButton.addEventListener(
+                    "click",
+                    function (event) {
+                        event.preventDefault();
+
+                        if (homeNavigationStarted) {
+                            return;
+                        }
+
+                        homeNavigationStarted = true;
+
+                        const destination = homeButton.href;
+                        let navigationCompleted = false;
+                        let fallbackTimer;
+
+                        /*
+                         * Stop other sounds before playing pop.mp3.
+                         */
+
+                        navigationAudio.pause();
+                        navigationAudio.currentTime = 0;
+
+                        swimmingAudio.pause();
+                        swimmingAudio.currentTime = 0;
+
+                        homeButtonAudio.pause();
+                        homeButtonAudio.currentTime = 0;
+
+                        function openHomePage() {
+                            if (navigationCompleted) {
+                                return;
+                            }
+
+                            navigationCompleted = true;
+
+                            clearTimeout(fallbackTimer);
+
+                            window.location.href = destination;
+                        }
+
+                        /*
+                         * Navigate when pop.mp3 finishes.
+                         */
+
+                        homeButtonAudio.addEventListener(
+                            "ended",
+                            openHomePage,
+                            { once: true }
+                        );
+
+                        homeButtonAudio.addEventListener(
+                            "error",
+                            openHomePage,
+                            { once: true }
+                        );
+
+                        /*
+                         * Fallback so the link never gets stuck.
+                         */
+
+                        fallbackTimer = setTimeout(
+                            openHomePage,
+                            1200
+                        );
+
+                        const playPromise =
+                            homeButtonAudio.play();
+
+                        if (playPromise !== undefined) {
+                            playPromise.catch(function () {
+                                openHomePage();
+                            });
+                        }
+                    }
+                );
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

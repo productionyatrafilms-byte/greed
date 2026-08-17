@@ -1,0 +1,404 @@
+:root {
+  --wig-maroon: #802922;
+  --wig-gold-1: #F4F632;
+  --wig-gold-2: #FFAB0E;
+  --wig-gold-shadow: #C65612;
+  --wig-green: #9ABE42;
+  --wig-panel-bg: rgba(255, 255, 255, 0.7);
+  --wig-wood-dark: #6b3f1d;
+  --wig-wood-light: #a8672f;
+  --wig-jewel: #ffd23f;
+  --wig-gem-green: #3e8e5a;
+  --wig-rock: #8f8f8f;
+  --wig-transition: 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.wig-main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  width: 100vw !important;
+  height: 100%;
+  background-image: url("../images/bg-img.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.back-btn {
+  position: absolute;
+  left: 3.39%;
+  top: 3.15%;
+  width: 4.375%;
+  z-index: 1000;
+  transition: transform 0.2s ease;
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+}
+
+.back-btn img {
+  width: 100%;
+  display: block;
+}
+
+.wig-title {
+  position: absolute;
+  left: 34.84%;
+  top: 2.78%;
+  width: 30.21%;
+  height: 7.78%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4vw;
+  background: linear-gradient(180deg, var(--wig-gold-1) 0%, var(--wig-gold-2) 63%);
+  border: 0.15vw solid white;
+  border-radius: 50vw;
+  box-shadow: 0 0.4vw 0.6vw rgba(0, 0, 0, 0.35);
+  color: white;
+  font-family: "Sigmar";
+  font-size: clamp(1.1vw, 1.6vw, 2vw);
+  -webkit-text-stroke: 0.03vw var(--wig-gold-shadow);
+  z-index: 20;
+}
+
+.wig-nav {
+  position: absolute;
+  top: 87.13%;
+  width: 5%;
+  height: 5%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 30;
+  transition: transform 0.2s ease;
+}
+
+.wig-nav:hover {
+  transform: scale(1.12);
+}
+
+.wig-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+.wig-nav img {
+  width: 100%;
+  display: block;
+}
+
+.wig-nav-prev {
+  left: 9.32%;
+}
+
+.wig-nav-next {
+  left: 91.56%;
+}
+
+.wig-progress {
+  position: absolute;
+  left: 44.84%;
+  top: 92.87%;
+  width: 10.21%;
+  height: 3.15%;
+  display: flex;
+  align-items: center;
+  z-index: 20;
+}
+
+.wig-progress-track {
+  position: relative;
+  flex: 1;
+  height: 62%;
+  margin: 0 -0.9vw;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 50vw;
+  overflow: hidden;
+}
+
+.wig-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 11%;
+  background: linear-gradient(90deg, var(--wig-gold-2), var(--wig-gold-1));
+  border-radius: 50vw;
+  transition: width var(--wig-transition);
+}
+
+.wig-dot {
+  position: relative;
+  width: 1.77vw;
+  height: 1.77vw;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "BalooRegular";
+  font-size: 0.9vw;
+  color: white;
+  background: linear-gradient(180deg, #cfcfcf 0%, #9b9b9b 100%);
+  z-index: 2;
+  transition: background 0.4s ease;
+}
+
+.wig-progress.step-2 .wig-dot,
+.wig-dot.lit {
+  background: linear-gradient(180deg, var(--wig-gold-1) 0%, var(--wig-gold-2) 63%);
+}
+
+.wig-boy {
+  position: absolute;
+  left: 14.22%;
+  top: 21.2%;
+  width: 24.42%;
+  transform: translateX(-120%);
+  opacity: 0;
+  transition: transform var(--wig-transition), opacity var(--wig-transition);
+  z-index: 15;
+}
+
+.wig-scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.wig-scene.active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.wig-scene.active ~ .wig-boy,
+.wig-scene-1.active ~ .wig-boy {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.wig-text-panel {
+  position: absolute;
+  left: 29.01%;
+  top: 130%;
+  width: 41.98%;
+  height: 18.33%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.2vw 2vw;
+  background: var(--wig-panel-bg);
+  border-radius: 1.4vw;
+  box-shadow: 0 0.3vw 1vw rgba(0, 0, 0, 0.2);
+  color: var(--wig-maroon);
+  font-family: "BalooRegular";
+  font-size: clamp(1vw, 1.6vw, 1.9vw);
+  line-height: 1.35;
+  opacity: 0;
+  transition: top var(--wig-transition), opacity var(--wig-transition);
+}
+
+.wig-scene.active .wig-text-panel {
+  top: 75.56%;
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+
+.wig-chest {
+  position: absolute;
+  left: 34.375%;
+  top: 130%;
+  width: 35.57%;
+  height: 41.3%;
+  transition: left var(--wig-transition), top var(--wig-transition),
+    width var(--wig-transition), height var(--wig-transition);
+}
+
+.wig-scene.active .wig-chest {
+  left: 27.13%;
+  top: 16.85%;
+  width: 45.05%;
+  height: 79.17%;
+  transition-delay: 0.15s;
+}
+
+.wig-chest-closed,
+.wig-chest-open {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s ease;
+}
+
+.wig-chest-open {
+  opacity: 0;
+}
+
+.wig-scene.active .wig-chest-open {
+  opacity: 1;
+  transition-delay: 0.7s;
+}
+
+.wig-scene.active .wig-chest-closed {
+  opacity: 0;
+  transition-delay: 0.7s;
+}
+
+.wig-chest-base {
+  position: absolute;
+  left: 15%;
+  bottom: 0;
+  width: 70%;
+  height: 34%;
+  background: linear-gradient(180deg, var(--wig-wood-light) 0%, var(--wig-wood-dark) 100%);
+  border: 0.3vw solid var(--wig-gold-2);
+  border-radius: 0.8vw;
+}
+
+.wig-chest-lid {
+  position: absolute;
+  left: 12%;
+  bottom: 28%;
+  width: 76%;
+  height: 18%;
+  background: linear-gradient(180deg, var(--wig-gold-1) 0%, var(--wig-gold-2) 100%);
+  border: 0.3vw solid white;
+  border-radius: 1vw 1vw 0.3vw 0.3vw;
+}
+
+.wig-chest-trim {
+  position: absolute;
+  left: 46%;
+  bottom: 0;
+  width: 8%;
+  height: 34%;
+  background: var(--wig-gold-2);
+  border-radius: 0.3vw;
+}
+
+.wig-chest-cover {
+  position: absolute;
+  left: 10%;
+  top: 0;
+  width: 80%;
+  height: 20%;
+  background: linear-gradient(180deg, var(--wig-gold-1) 0%, var(--wig-gold-2) 100%);
+  border: 0.3vw solid white;
+  border-radius: 1vw 1vw 40% 40% / 1vw 1vw 60% 60%;
+  transform-origin: bottom center;
+}
+
+.wig-chest-box {
+  position: absolute;
+  left: 5%;
+  bottom: 0;
+  width: 90%;
+  height: 46%;
+  background: linear-gradient(180deg, var(--wig-wood-light) 0%, var(--wig-wood-dark) 100%);
+  border: 0.3vw solid var(--wig-gold-2);
+  border-radius: 0.8vw;
+  box-shadow: inset 0 1vw 2vw rgba(0, 0, 0, 0.4);
+}
+
+.wig-jewel {
+  position: absolute;
+  left: 55%;
+  bottom: 40%;
+  width: 26%;
+  height: 26%;
+  background: radial-gradient(circle at 35% 30%, #fff6c8, var(--wig-jewel) 55%, var(--wig-gold-shadow) 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 2vw rgba(255, 210, 63, 0.7);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: 0.9s;
+}
+
+.wig-scene.active .wig-jewel {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.wig-gem {
+  position: absolute;
+  left: 20%;
+  bottom: 55%;
+  width: 16%;
+  height: 22%;
+  background: linear-gradient(135deg, #7fd39a, var(--wig-gem-green));
+  clip-path: polygon(50% 0%, 100% 38%, 80% 100%, 20% 100%, 0% 38%);
+  opacity: 0;
+  transform: translateY(20%);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: 1s;
+}
+
+.wig-scene.active .wig-gem {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wig-rock {
+  position: absolute;
+  left: 8%;
+  bottom: -3%;
+  width: 84%;
+  height: 6%;
+  background: var(--wig-rock);
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.wig-examples {
+  position: absolute;
+  left: 79.95%;
+  top: 36.39%;
+  width: 18.54%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.9%;
+  z-index: 18;
+}
+
+.wig-example-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8vw;
+  width: 100%;
+  height: 7.78%;
+  min-height: 3.5vw;
+  padding: 0.5vw 1vw;
+  background: var(--wig-panel-bg);
+  border: 0.15vw solid var(--wig-gold-2);
+  border-radius: 1vw;
+  color: var(--wig-maroon);
+  font-family: "BalooRegular";
+  font-size: clamp(0.85vw, 1.2vw, 1.3vw);
+  transform: translateX(30%);
+  opacity: 0;
+  transition: transform var(--wig-transition), opacity var(--wig-transition);
+}
+
+.wig-example-icon {
+  width: 2.2vw;
+  height: 2.2vw;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--wig-gold-1), var(--wig-gold-2));
+}
+
+.wig-scene-2.active .wig-example-card {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.wig-scene-2.active .wig-example-card:nth-child(1) { transition-delay: 1.1s; }
+.wig-scene-2.active .wig-example-card:nth-child(2) { transition-delay: 1.25s; }
+.wig-scene-2.active .wig-example-card:nth-child(3) { transition-delay: 1.4s; }

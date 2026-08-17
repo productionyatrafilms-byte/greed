@@ -1,0 +1,862 @@
+@font-face {
+    font-family: "IntroRust";
+    src: url("../../fonts/IntroRust.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* =====================================================
+   GLOBAL
+   ===================================================== */
+
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+
+    background-image: url("../../assets/images/bg-4.png");
+    background-repeat: repeat-x;
+    background-position: -77vw center;
+    background-size: auto 100%;
+
+    transition: background-position 4s ease;
+}
+
+@supports (height: 100dvh) {
+    body {
+        height: 100dvh;
+        min-height: 100dvh;
+    }
+}
+
+img {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* =====================================================
+   BACKGROUND POSITIONS
+   ===================================================== */
+
+body.bg-start {
+    background-position: -77vw center;
+}
+
+body.bg-after-boy,
+body.scene-1 {
+    background-position: -87vw center;
+}
+
+body.scene-2 {
+    background-position: -167vw center;
+}
+
+body.scene-3 {
+    background-position: -247vw center;
+}
+
+body.scene-4 {
+    background-position: -327vw center;
+}
+
+body.scene-5 {
+    background-position: -407vw center;
+}
+
+body.scene-6 {
+    background-position: -487vw center;
+}
+
+body.scene-7 {
+    background-position: -567vw center;
+}
+
+body.scene-8,
+body.final-exit {
+    background-position: -647vw center;
+}
+
+/* =====================================================
+   POPE
+   ===================================================== */
+
+.pope {
+    position: fixed;
+    width: 12vw;
+    top: 0;
+    left: 1vw;
+    z-index: 100000;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0s linear 0s;
+}
+
+body.bg-after-boy .pope,
+body.scene-1 .pope,
+body.scene-2 .pope,
+body.scene-3 .pope,
+body.scene-4 .pope,
+body.scene-5 .pope,
+body.scene-6 .pope,
+body.scene-7 .pope,
+body.scene-8 .pope,
+body.final-exit .pope {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* =====================================================
+   BOY AND BUCKET SHARED MOVEMENT WRAPPER
+   ===================================================== */
+
+/*
+ * The boy and bucket are inside this same wrapper.
+ * Only this wrapper moves upward.
+ *
+ * Therefore, both objects move at exactly the same
+ * speed, distance and animation frame.
+ */
+.lift-moving-group {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 99999;
+    pointer-events: none;
+
+    transform: translate3d(0, 0, 0);
+
+    transition:
+        transform 2.5s ease-in-out;
+
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/*
+ * This single transform moves both the boy
+ * and bucket upward together.
+ */
+body.bucket-up .lift-moving-group {
+    transform: translate3d(
+        0,
+        calc(-100vh + 15vw),
+        0
+    );
+}
+
+/* =====================================================
+   BOY
+   ===================================================== */
+
+.boy {
+    position: absolute;
+
+    width: 9vw;
+
+    left: 1vw;
+    top: 0;
+
+    z-index: 20;
+
+    transition:
+        top 1.5s ease,
+        left 1.2s ease;
+
+    will-change: left, top;
+    backface-visibility: hidden;
+}
+
+/*
+ * Boy enters from the top.
+ */
+body.boy-in .boy {
+    top: calc(100vh - 20vw - 3vw);
+}
+
+/*
+ * Boy moves horizontally to the normal position.
+ */
+body.boy-move .boy {
+    left: 15vw;
+}
+
+/*
+ * Boy moves to the lift position on the final scene.
+ */
+body.final-exit .boy {
+    left: calc(100vw - 9vw - 4.5vw);
+}
+
+/*
+ * Keep boy behind the bucket.
+ */
+body.boy-at-lift .boy {
+    z-index: 20;
+}
+
+/* =====================================================
+   BUCKET
+   ===================================================== */
+
+.bucket {
+    position: absolute;
+
+    width: 15vw;
+
+    right: 2vw;
+    top: calc(100vh - 10vw);
+
+    z-index: 30;
+
+    display: block;
+    object-fit: contain;
+
+    opacity: 1;
+    visibility: hidden;
+
+    /*
+     * Do not add a transform transition to the bucket.
+     * Upward movement is controlled by its parent.
+     */
+    transform: none;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0s linear 0.35s;
+
+    backface-visibility: hidden;
+}
+
+body.final-exit .bucket {
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0s linear 0s;
+}
+
+/* =====================================================
+   LIFT
+   ===================================================== */
+
+.lift {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 99998;
+
+    visibility: visible;
+    pointer-events: none;
+}
+
+body.final-exit .lift {
+    visibility: visible;
+}
+
+/* =====================================================
+   LIFT STAND
+   ===================================================== */
+
+.stand {
+    position: absolute;
+
+    width: 10vw;
+    height: 100%;
+
+    right: 5vw;
+    bottom: 4vw;
+
+    z-index: 10;
+
+    display: block;
+    object-fit: contain;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0s linear 0.5s;
+}
+
+body.final-exit .stand {
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0s linear 0s;
+}
+
+/* =====================================================
+   PAGE TITLE
+   ===================================================== */
+
+.page-title {
+    position: fixed;
+
+    top: 2vw;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    padding: 0.5vw 2vw;
+
+    border: 0.1vw solid #f4f632;
+    border-radius: 1vw;
+
+    background: linear-gradient(
+        180deg,
+        #f4f632 0%,
+        #ffab0e 63%
+    );
+
+    box-shadow:
+        0 0.25vw 0.1vw 0.15vw #c65612;
+
+    font-size: 2vw;
+
+    z-index: 10000;
+}
+
+.page-title span {
+    color: #ffffff;
+    font-family: "IntroRust";
+    -webkit-text-stroke: 0.05vw #000000;
+}
+
+/* =====================================================
+   SCENE WORLD
+   ===================================================== */
+
+.scene-world {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    transform: translateX(-55vw);
+
+    transition:
+        transform 4s ease;
+}
+
+body.bg-start .scene-world,
+body.bg-after-boy .scene-world,
+body.scene-1 .scene-world {
+    transform: translateX(-55vw);
+}
+
+body.scene-2 .scene-world {
+    transform: translateX(-135vw);
+}
+
+body.scene-3 .scene-world {
+    transform: translateX(-215vw);
+}
+
+body.scene-4 .scene-world {
+    transform: translateX(-295vw);
+}
+
+body.scene-5 .scene-world {
+    transform: translateX(-375vw);
+}
+
+body.scene-6 .scene-world {
+    transform: translateX(-455vw);
+}
+
+body.scene-7 .scene-world {
+    transform: translateX(-535vw);
+}
+
+body.scene-8 .scene-world,
+body.final-exit .scene-world {
+    transform: translateX(-615vw);
+}
+
+/* =====================================================
+   SCENE CONTENTS
+   ===================================================== */
+
+.scene-content {
+    position: absolute;
+
+    width: 50vw;
+    height: 45vw;
+
+    bottom: 4vw;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0s linear 0.25s;
+}
+
+.scene-content.scene-visible {
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0s linear 0s;
+}
+
+.scene-content-1 {
+    left: 80vw;
+}
+
+.scene-content-2 {
+    left: 160vw;
+}
+
+.scene-content-3 {
+    left: 240vw;
+}
+
+.scene-content-4 {
+    left: 320vw;
+}
+
+.scene-content-5 {
+    left: 400vw;
+}
+
+.scene-content-6 {
+    left: 480vw;
+}
+
+.scene-content-7 {
+    left: 560vw;
+}
+
+.scene-content-8 {
+    left: 640vw;
+}
+
+/* =====================================================
+   SCENE BOX
+   ===================================================== */
+
+.scene-box {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene-box img {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+
+    display: block;
+
+    transform: translate(-50%, -50%);
+}
+
+.arch {
+    z-index: 100;
+}
+
+.depth {
+    width: 95% !important;
+    z-index: 50;
+}
+
+/* =====================================================
+   SCENE VIDEO
+   ===================================================== */
+
+.scene-box video {
+    position: absolute;
+
+    width: 40vw;
+    height: auto;
+
+    left: 50%;
+    top: 45%;
+
+    object-fit: cover;
+    box-sizing: border-box;
+
+    z-index: 70;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform:
+        translate(-50%, calc(-50% + 15vw))
+        scale(0.9);
+
+    transform-origin: center;
+
+    -webkit-mask-image:
+        url("./../images/video-masking.png");
+
+    mask-image:
+        url("./../images/video-masking.png");
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    -webkit-mask-position: center;
+    mask-position: center;
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+
+    transition:
+        transform 1s ease,
+        opacity 0.5s ease,
+        visibility 0s linear 1s;
+}
+
+.scene-content.active
+.scene-box.show-video
+video {
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    transition:
+        transform 1s ease,
+        opacity 0.5s ease 0.15s,
+        visibility 0s linear 0s;
+}
+
+/* =====================================================
+   SCENE TEXT
+   ===================================================== */
+
+.scene-text {
+    position: absolute;
+
+    width: 35vw;
+    height: auto;
+
+    bottom: 5vw;
+    left: 50%;
+
+    transform: translate(-50%, 3vw);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+
+    padding: 1vw;
+
+    border-radius: 1vw;
+
+    color: #ffffff;
+
+    font-family: "IntroRust";
+    font-size: 1.4vw;
+    text-align: center;
+
+    z-index: 110;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.8s ease,
+        visibility 0s linear 0.8s;
+}
+
+.scene-content.active .scene-text {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+
+    transition:
+        opacity 0.5s ease 0.25s,
+        transform 0.8s ease 0.2s,
+        visibility 0s linear 0s;
+}
+
+/* =====================================================
+   NAVIGATION BUTTONS
+   ===================================================== */
+
+.scene-nav-btn {
+    position: fixed;
+
+    bottom: 3vw;
+
+    width: 5vw;
+    height: 5vw;
+
+    cursor: pointer;
+
+    z-index: 10000;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.scene-nav-prev {
+    left: 2vw;
+
+    transform:
+        translateY(-50%)
+        translateX(-1vw);
+}
+
+.scene-nav-prev:hover {
+    content: url("./../images/prev-btn-hov.png");
+}
+
+.scene-nav-next {
+    right: 2vw;
+
+    transform:
+        translateY(-50%)
+        translateX(1vw);
+}
+
+.scene-nav-next:hover {
+    content: url("./../images/next-btn-hov.png");
+}
+
+.scene-nav-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+
+    transform:
+        translateY(-50%)
+        translateX(0);
+}
+
+.scene-nav-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.scene-nav-btn.moving {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+body.final-exit .scene-nav-btn {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =====================================================
+   PROGRESS BAR
+   ===================================================== */
+
+/* =====================================================
+   CLICKABLE PROGRESS BAR
+   ===================================================== */
+
+.scene-progress {
+    position: fixed;
+
+    bottom: 1.2vw;
+    left: 50%;
+
+    transform:
+        translateX(-50%)
+        translateY(1vw);
+
+    display: flex;
+    align-items: center;
+
+    z-index: 10000;
+
+    opacity: 0;
+
+    /*
+     * The progress container itself does not block
+     * the screen, but dots can still be clicked.
+     */
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.scene-progress.visible {
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+body.final-exit .scene-progress {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scene-progress-track {
+    position: relative;
+
+    width: 4vw;
+    height: 0.6vw;
+
+    margin: 0 -0.15vw;
+
+    background: #f60f73;
+
+    border-top: 0.15vw solid #e8ab38;
+    border-bottom: 0.15vw solid #e8ab38;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+.scene-progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: #00955c;
+
+    transition:
+        width 0.7s ease;
+}
+
+.scene-progress-fill.filled {
+    width: 100%;
+}
+
+.scene-dot {
+    position: relative;
+
+    width: 1.2vw;
+    height: 1.2vw;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #f60f73;
+
+    border: 0.15vw solid #e8ab38;
+
+    z-index: 2;
+
+    /*
+     * Make every dot clickable.
+     */
+    cursor: pointer;
+    pointer-events: auto;
+
+    transform: scale(1);
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.scene-dot:hover {
+    transform: scale(1.25);
+
+    box-shadow:
+        0 0 0.8vw rgba(255, 255, 255, 0.8);
+}
+
+.scene-dot:active {
+    transform: scale(0.95);
+}
+
+.scene-dot.lit {
+    background: #00955c;
+}
+
+/*
+ * Highlight the currently active scene dot.
+ */
+.scene-dot.current {
+    transform: scale(1.25);
+
+    box-shadow:
+        0 0 0.8vw rgba(255, 255, 255, 0.9);
+}
+
+/*
+ * Disable progress dots while scenes are moving.
+ */
+.scene-progress.moving .scene-dot {
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+/* =====================================================
+   SMALL VIEWPORT
+   ===================================================== */
+
+@media (max-aspect-ratio: 16 / 10) {
+    .scene-content {
+        height: min(45vw, 78vh);
+    }
+
+    .scene-box video {
+        width: min(42vw, 74vh);
+    }
+}

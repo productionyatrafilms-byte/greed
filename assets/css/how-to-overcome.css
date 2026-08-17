@@ -1,0 +1,850 @@
+@font-face {
+    font-family: "IntroRust";
+    src: url("../../fonts/IntroRust.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Lemon";
+    src: url("../../fonts/Lemon-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Sigmar";
+    src: url("../../fonts/Sigmar-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* =====================================================
+   BODY AND BACKGROUND
+===================================================== */
+
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background-image: url("../../assets/images/bg-5.png");
+    background-repeat: repeat-x;
+    background-position: 0 center;
+    background-size: auto 100%;
+
+    transition: background-position 4s ease;
+}
+
+/* Background positions */
+
+body.bg-start,
+body.scene-1 {
+    background-position: -100vw center;
+}
+
+body.scene-2 {
+    background-position: -180vw center;
+}
+
+body.scene-3 {
+    background-position: -260vw center;
+}
+
+body.scene-4 {
+    background-position: -340vw center;
+}
+
+/* =====================================================
+   LIFT, FIXED BASE, BUCKET AND BOY
+===================================================== */
+
+main {
+    position: absolute;
+
+    width: 20vw;
+    height: 30vw;
+
+    left: 2vw;
+    bottom: 3vw;
+
+    overflow: hidden;
+
+    z-index: 5000;
+}
+
+/*
+ * After the lift entrance finishes, allow the boy
+ * to move outside the main container.
+ */
+
+body.lift-complete main {
+    overflow: visible;
+}
+
+/* =====================================================
+   FIXED BASE
+===================================================== */
+
+.base {
+    position: absolute;
+
+    width: 19vw;
+    height: auto;
+
+    left: 0;
+    bottom: -1vw;
+
+    z-index: 10;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0s;
+}
+
+/* =====================================================
+   MOVING BOY AND BUCKET CONTAINER
+===================================================== */
+
+.inner-main {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    left: 0;
+    bottom: -30vw;
+
+    overflow: visible;
+
+    z-index: 20;
+
+    transition: bottom 2.5s ease-in-out;
+}
+
+/*
+ * Move the boy and bucket upward together.
+ */
+
+body.lift-in .inner-main {
+    bottom: 0;
+}
+
+/* =====================================================
+   BOY
+===================================================== */
+
+.boy {
+    position: absolute;
+
+    width: 45%;
+    height: auto;
+
+    left: 5vw;
+    bottom: 2vw;
+
+    z-index: 30;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        left 1.5s ease,
+        opacity 0.5s ease;
+}
+
+/* =====================================================
+   LIFT BUCKET
+===================================================== */
+
+.bucket {
+    position: absolute;
+
+    width: 100%;
+    height: auto;
+
+    left: 0;
+    bottom: 0;
+
+    z-index: 40;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0s;
+}
+
+/*
+ * Hide the base and bucket after the lift entrance.
+ */
+
+body.hide-lift .base,
+body.hide-lift .bucket {
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0.6s;
+}
+
+/*
+ * Move the boy toward the right.
+ */
+
+body.boy-in .boy {
+    left: 15vw;
+}
+
+/*
+ * Move the boy out of the screen.
+ */
+
+body.boy-out .boy {
+    left: 100vw;
+    transition-duration: 2s;
+}
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+
+.page-title {
+    position: fixed;
+
+    top: 2vw;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 2vw;
+
+    z-index: 10000;
+
+    background: linear-gradient(
+        180deg,
+        #F4F632 0%,
+        #FFAB0E 63%
+    );
+
+    box-shadow:
+        0 0.25vw 0.1vw 0.15vw #C65612;
+
+    border: 0.1vw solid #F4F632;
+    border-radius: 1vw;
+
+    padding: 0.5vw 2vw;
+
+    display: flex;
+    align-items: center;
+}
+
+.page-title span {
+    color: white;
+
+    -webkit-text-stroke: 0.05vw black;
+
+    font-family: "IntroRust";
+}
+
+/* =====================================================
+   SCENE CONTENT
+===================================================== */
+
+.scene-content {
+    position: fixed;
+
+    width: 38vw;
+    height: auto;
+
+    left: 50%;
+    bottom: 10vw;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, -15vw);
+
+    transition:
+        transform 1s ease,
+        opacity 0.7s ease,
+        visibility 0s linear 1s;
+}
+
+/*
+ * Active scene content comes down from the top.
+ */
+
+.scene-content.active {
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform: translate(-50%, 0);
+
+    transition:
+        transform 1s ease,
+        opacity 0.7s ease,
+        visibility 0s linear 0s;
+}
+
+/* =====================================================
+   SCENE BOX
+===================================================== */
+
+.scene-box {
+    position: relative;
+
+    width: 100%;
+    height: 30vw;
+
+    overflow: visible;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =====================================================
+   COIN
+===================================================== */
+
+.scene-box .scene-coin {
+    position: absolute;
+
+    width: 25vw;
+    height: 25vw;
+
+    left: 50%;
+    top: 50%;
+
+    object-fit: contain;
+
+    z-index: 6;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, -50%);
+}
+
+/* =====================================================
+   SCENE VIDEO
+===================================================== */
+
+.scene-box video {
+    position: absolute;
+
+    width: 40vw;
+    height: auto;
+
+    left: 50%;
+    top: 45%;
+
+    border-radius: 3vw;
+    border: 0.3vw solid #C37A42;
+
+    object-fit: cover;
+    box-sizing: border-box;
+
+    z-index: 7;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, -50%);
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0.6s;
+}
+
+/*
+ * Video fades in normally.
+ */
+
+.scene-box.show-video video {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, -50%);
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0s;
+}
+
+/* =====================================================
+   SCENE TEXT
+===================================================== */
+
+.scene-text {
+    position: absolute;
+
+    width: 45vw;
+    height: 7vw;
+
+    bottom: -5vw;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: rgba(255, 255, 255, 0.74);
+
+    border: 0.25vw solid #C37A42;
+    border-radius: 2vw;
+
+    padding: 1vw;
+
+    font-size: 1.4vw;
+    text-align: center;
+
+    color: #758C04;
+
+    font-family: "IntroRust";
+
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   NAVIGATION BUTTONS
+===================================================== */
+
+.scene-nav-btn {
+    position: fixed;
+
+    bottom: 3vw;
+
+    width: 5vw;
+    height: 5vw;
+
+    cursor: pointer;
+
+    z-index: 10000;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.scene-nav-prev {
+    left: 2vw;
+
+    transform:
+        translateY(-50%)
+        translateX(-1vw);
+}
+
+.scene-nav-prev:hover {
+    content: url("./../images/prev-btn-hov.png");
+}
+
+.scene-nav-next {
+    right: 2vw;
+
+    transform:
+        translateY(-50%)
+        translateX(1vw);
+}
+
+.scene-nav-next:hover {
+    content: url("./../images/next-btn-hov.png");
+}
+
+.scene-nav-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+
+    transform:
+        translateY(-50%)
+        translateX(0);
+}
+
+.scene-nav-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* =====================================================
+   FOUR-STEP PROGRESS BAR
+===================================================== */
+
+.scene-progress {
+    position: fixed;
+
+    bottom: 1.2vw;
+    left: 50%;
+
+    transform:
+        translateX(-50%)
+        translateY(1vw);
+
+    display: flex;
+    align-items: center;
+
+    z-index: 10000;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.scene-progress.visible {
+    opacity: 1;
+    pointer-events: auto;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+.scene-progress-track {
+    position: relative;
+
+    width: 4vw;
+    height: 0.6vw;
+
+    margin: 0 -0.15vw;
+
+    background: #F60F73;
+
+    border-top: 0.15vw solid #E8AB38;
+    border-bottom: 0.15vw solid #E8AB38;
+
+    overflow: hidden;
+}
+
+.scene-progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: #00955C;
+
+    transition: width 4s ease;
+}
+
+.scene-progress-fill.filled {
+    width: 100%;
+}
+
+.scene-dot {
+    width: 1.2vw;
+    height: 1.2vw;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #F60F73;
+    border: 0.15vw solid #E8AB38;
+
+    z-index: 2;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.scene-dot:hover {
+    transform: scale(1.2);
+}
+
+.scene-dot:active {
+    transform: scale(0.95);
+}
+
+.scene-dot.lit {
+    background: #00955C;
+}
+
+.scene-dot.current {
+    transform: scale(1.2);
+}
+
+.scene-progress.moving .scene-dot {
+    pointer-events: none;
+    cursor: default;
+}
+
+/* =====================================================
+   LEVEL COMPLETED CONTAINER
+===================================================== */
+
+/*
+ * Initially hidden.
+ *
+ * The background is transparent black, so the body
+ * background image remains visible behind it.
+ */
+
+.container {
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.65);
+
+    z-index: 999999;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: scale(1.03);
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0.6s,
+        transform 0.6s ease;
+}
+
+/*
+ * Show the completion container after clicking Next
+ * on the fourth scene.
+ */
+
+body.level-complete .container {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: scale(1);
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0s,
+        transform 0.6s ease;
+}
+
+/*
+ * Hide every page element except the background image
+ * and the completion container.
+ */
+
+body.level-complete .home-btn,
+body.level-complete .pages,
+body.level-complete .language-container,
+body.level-complete .page-title,
+body.level-complete main,
+body.level-complete .scene-content,
+body.level-complete .scene-nav-btn,
+body.level-complete .scene-progress {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* =====================================================
+   COMPLETION BOX
+===================================================== */
+
+.box {
+    position: relative;
+
+    width: 40vw;
+    height: 25vw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url("./../images/box.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+/* =====================================================
+   CONGRATULATIONS LABEL
+===================================================== */
+
+.congrates-lable {
+    position: absolute;
+
+    width: 100%;
+    height: auto;
+
+    top: -1vw;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.congrates-lable img {
+    position: relative;
+
+    width: 40vw;
+
+    display: block;
+
+    object-fit: contain;
+}
+
+.congrates-lable span {
+    position: absolute;
+
+    top: 30%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    font-size: 3vw;
+    white-space: nowrap;
+
+    font-family: "Lemon";
+
+    color: white;
+
+    -webkit-text-stroke: 0.1vw #9ABE42;
+
+    transition: transform 0.3s ease;
+}
+
+/* =====================================================
+   LEVEL COMPLETED TEXT
+===================================================== */
+
+.complete {
+    position: absolute;
+
+    top: 35%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    font-size: 3vw;
+    line-height: 3vw;
+
+    white-space: nowrap;
+
+    color: #D90D0D;
+
+    -webkit-text-stroke: 0.1vw #E8AB38;
+
+    font-family: "IntroRust";
+}
+
+/* =====================================================
+   COMPLETION BUTTONS
+===================================================== */
+
+.buttons {
+    position: relative;
+
+    left: 50%;
+    bottom: -2vw;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 4vw;
+
+    width: 100%;
+}
+
+.buttons a {
+    position: relative;
+
+    width: 12vw;
+    height: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+.buttons a:hover {
+    transform: scale(1.08);
+}
+
+.buttons a:active {
+    transform: scale(0.96);
+}
+
+.buttons a img {
+    position: relative;
+
+    width: 100%;
+
+    display: block;
+
+    object-fit: contain;
+}
+
+.buttons a span {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: white;
+
+    -webkit-text-stroke: 0.1vw #C92626;
+
+    font-family: "Sigmar";
+    font-size: 2vw;
+
+    white-space: nowrap;
+}

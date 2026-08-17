@@ -1,0 +1,457 @@
+@font-face {
+    font-family: "IntroRust";
+    src: url("../../fonts/IntroRust.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* =====================================================
+   BODY AND BACKGROUND
+===================================================== */
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    background-image: url("../../assets/images/bg-2.png");
+    background-repeat: repeat-x;
+    background-position: 0 center;
+    background-size: auto 100%;
+
+    transition: background-position 4s ease;
+}
+
+/* Background positions */
+
+body.bg-start,
+body.scene-1 {
+    background-position: -100vw center;
+}
+
+body.scene-2 {
+    background-position: -180vw center;
+}
+
+/* =====================================================
+   BOY
+===================================================== */
+
+.boy {
+    position: absolute;
+
+    width: 20%;
+
+    bottom: 17vw;
+    left: -2vw;
+
+    transform: translateY(-50%);
+
+    transition: left 1.2s ease;
+
+    z-index: 5;
+}
+
+body.boy-in .boy {
+    left: 8vw;
+}
+
+body.boy-out .boy {
+    left: 100vw;
+
+    transition-duration: 2s;
+}
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+
+.page-title {
+    position: fixed;
+
+    top: 2vw;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 2vw;
+
+    z-index: 10000;
+
+    background: linear-gradient(
+        180deg,
+        #F4F632 0%,
+        #FFAB0E 63%
+    );
+
+    box-shadow:
+        0 0.25vw 0.1vw 0.15vw #C65612;
+
+    border: 0.1vw solid #F4F632;
+    border-radius: 1vw;
+
+    padding: 0.5vw 2vw;
+
+    display: flex;
+    align-items: center;
+}
+
+.page-title span {
+    color: white;
+
+    -webkit-text-stroke: 0.05vw black;
+
+    font-family: "IntroRust";
+}
+
+/* =====================================================
+   SCENE CONTENT
+===================================================== */
+
+.scene-content {
+    position: fixed;
+
+    left: 50%;
+    bottom: 7vw;
+
+    transform: translateX(-50%);
+
+    width: 38vw;
+    height: auto;
+
+    z-index: 9999;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.5s ease;
+}
+
+.scene-content.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* =====================================================
+   SCENE BOX
+===================================================== */
+
+.scene-box {
+    position: relative;
+
+    width: 100%;
+    height: 13.5vw;
+
+    overflow: visible;
+
+    transition: height 1.2s ease;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene-content.active .scene-box {
+    height: 30vw;
+
+    transition-delay: 0.5s;
+}
+
+/* =====================================================
+   BOX CAP
+===================================================== */
+
+.box-cap {
+    position: absolute;
+
+    width: 90%;
+
+    left: 50%;
+    top: 0;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    display: block;
+
+    pointer-events: none;
+}
+
+/* =====================================================
+   BOX CONTAINER
+===================================================== */
+
+.box-container {
+    position: absolute;
+
+    width: 90%;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    display: block;
+
+    pointer-events: none;
+}
+
+/* =====================================================
+   SCENE VIDEO
+===================================================== */
+
+.scene-box video {
+    position: absolute;
+
+    width: 88%;
+    height: 70%;
+
+    left: 6%;
+    top: 14%;
+
+    object-fit: cover;
+
+    z-index: 2;
+
+    border: 0.45vw solid #3b1c0d;
+
+    box-sizing: border-box;
+
+    transform: scaleY(0);
+    transform-origin: bottom center;
+
+    transition: transform 0.9s ease;
+}
+
+.scene-content.active .scene-box video {
+    transform: scaleY(1);
+}
+
+/* =====================================================
+   SCENE TEXT
+===================================================== */
+
+.scene-text {
+    position: absolute;
+
+    width: 45vw;
+    height: 7vw;
+
+    background: rgba(255, 255, 255, 0.74);
+
+    border: 0.25vw solid #FFAB0E;
+    border-radius: 1vw;
+
+    padding: 1vw;
+
+    font-size: 1.4vw;
+    text-align: center;
+
+    color: #DC1818;
+
+    font-family: "IntroRust";
+
+    z-index: 10;
+
+    bottom: -4vw;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =====================================================
+   NAVIGATION BUTTONS
+===================================================== */
+
+.scene-nav-btn {
+    position: fixed;
+
+    bottom: 3vw;
+
+    width: 5vw;
+    height: 5vw;
+
+    cursor: pointer;
+
+    z-index: 10000;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.scene-nav-prev {
+    left: 2vw;
+
+    transform:
+        translateY(-50%)
+        translateX(-1vw);
+}
+
+.scene-nav-prev:hover {
+    content: url("./../images/prev-btn-hov.png");
+}
+
+.scene-nav-next {
+    right: 2vw;
+
+    transform:
+        translateY(-50%)
+        translateX(1vw);
+}
+
+.scene-nav-next:hover {
+    content: url("./../images/next-btn-hov.png");
+}
+
+.scene-nav-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+
+    transform:
+        translateY(-50%)
+        translateX(0);
+}
+
+.scene-nav-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* =====================================================
+   CLICKABLE PROGRESS BAR
+===================================================== */
+
+.scene-progress {
+    position: fixed;
+
+    bottom: 1.2vw;
+    left: 50%;
+
+    transform:
+        translateX(-50%)
+        translateY(1vw);
+
+    display: flex;
+    align-items: center;
+
+    z-index: 10000;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.scene-progress.visible {
+    opacity: 1;
+    pointer-events: auto;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+.scene-progress-track {
+    width: 6vw;
+    height: 0.6vw;
+
+    margin: 0 -0.6vw;
+
+    background: #F60F73;
+
+    border: 0.15vw solid #E8AB38;
+    border-radius: 50vw;
+
+    overflow: hidden;
+}
+
+.scene-progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: #00955C;
+
+    border-radius: 50vw;
+
+    transition: width 4s ease;
+}
+
+.scene-progress-fill.filled {
+    width: 100%;
+}
+
+.scene-dot {
+    width: 1.2vw;
+    height: 1.2vw;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #F60F73;
+
+    border: 0.15vw solid #E8AB38;
+
+    z-index: 2;
+
+    /*
+     * Only interaction behavior has been added.
+     * Existing visual styling remains unchanged.
+     */
+
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.scene-dot-1,
+.scene-dot-2.lit {
+    background: #00955C;
+}
+
+/*
+ * Temporarily disable progress-dot clicks while
+ * the background is moving.
+ */
+
+
+.scene-dot:hover {
+    transform: scale(1.2);
+}
+
+.scene-dot:active {
+    transform: scale(0.95);
+}
+
+.scene-dot.lit {
+    background: #00955C;
+}
+
+.scene-dot.current {
+    transform: scale(1.2);
+}
+
+.scene-progress.moving .scene-dot {
+    pointer-events: none;
+    cursor: default;
+}
+
+/* =====================================================
+   EXIT BACKGROUND
+===================================================== */
+
+body.scene-exit {
+    background-position: -240vw center;
+}

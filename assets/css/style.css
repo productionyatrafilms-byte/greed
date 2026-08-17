@@ -1,0 +1,341 @@
+@font-face {
+    font-family: "BalooRegular";
+    src: url("../../fonts/Baloo Regular 400.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lemon";
+    src: url("../../fonts/Lemon-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Sigmar";
+    src: url("../../fonts/Sigmar-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: "IntroRust";
+    src: url("../../fonts/IntroRust.otf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "NotoSansGujaratiBold";
+    src: url("../../fonts/NotoSansGujarati-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "NotoSansGujaratiRegular";
+    src: url("../../fonts/NotoSansGujarati-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    padding: 1vw;
+}
+
+.back{
+    position:absolute;
+    top:1.5vw;
+    left:1.5vw;
+    width:4vw;
+    height:4vw;
+    background-image: url("../../assets/images/back.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 1000;
+}
+
+.back img{
+    position:absolute;
+    width:70%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%) rotate(0deg);
+    transition: transform 0.6s ease;
+}
+
+.back:hover img{
+    transform:translate(-50%,-50%) rotate(-100deg);
+}
+
+main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    width: 100vw !important;
+    height: 100%;
+    background-image: url('../../assets/images/bg-img.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+.container{
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.box {
+    position: absolute;
+    width: 50%;
+    height: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+/* .box-img */
+
+.box .box-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.box .play-btn {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 7vw;
+    width: 25%;
+    transition: top 1s ease;
+
+}
+
+.box .play-btn img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    transform: scale(1);
+    transition:transform 0.3s ease;
+}
+
+.box .play-btn span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    font-size: 2.2vw;
+    white-space: nowrap;
+    font-family: "Sigmar";
+    color: white;
+    -webkit-text-stroke: 0.05vw #C92626;
+    transition:transform 0.3s ease;
+}
+
+.play-btn:hover img{
+    transform: scale(0.95);
+}
+
+.play-btn:hover span{
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+.sub-container{
+    position:absolute;
+    bottom:20vw;
+    width:100%;
+    height:30%;
+}
+
+.page-title {
+    position: absolute;
+    bottom:0;
+    left: 50%;
+    height: 10vw;
+    width: 80vw;
+    text-align: center;
+    transition: opacity 3s ease, bottom 1s ease;
+    transform: translateX(-50%);
+    background-image: url("../../assets/images/lable.png");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20; /* now sits above .boy (z-index: 10) */
+}
+
+.page-title span {
+    font-size: 4vw;
+    text-align: center;
+    color: #ffffff;
+    font-family: "Lemon";
+    -webkit-text-stroke: 0.001vw #9ABE42;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bolder !important;
+    padding-bottom: 2vw;
+    z-index: 1000;
+    margin-bottom: 2vw;
+}
+
+.boy{
+    position: absolute;
+    left:50%;
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: bottom center;
+    bottom:-3.9vw;
+    width:25vw;
+    transition: transform 1s ease 0.5s; /* delay: 1s = page-title's move duration */
+    z-index: 10;
+}
+
+.topic {
+    position: absolute;
+    text-decoration: none;
+    width: 14vw;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+    transition: 
+        top 1s ease,
+        left 1s ease,
+        right 1s ease,
+        transform 1s ease,
+        opacity 1s ease; 
+}
+
+.topic img {
+    transform: rotate(0deg) scale(1);
+    transition: transform 0.3s ease-in-out;
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.topic:hover img {
+    transform: rotate(-70deg) scale(1.09);
+}
+
+.text{
+    position:absolute;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:0.5vw;
+     width:50%;
+    text-align:center;
+    color:#A10B0B;
+}
+
+.text div{
+    font-size:1vw;
+    font-family:"IntroRust";
+}
+
+.topic-1{
+    top: 12vw;
+    left: 5%;
+}
+
+.topic-2{
+    top: 1vw;
+    left: 28%;
+}
+
+.topic-3{
+    top: 1vw;
+    right: 28%;
+}
+
+.topic-4{
+    top: 12vw;
+    right: 5%;
+}
+
+.lable{
+    position:absolute;
+    top:1vw;
+    left:50%;
+    transform: translateX(-50%);
+    width: 14%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* ===== Intro animation states ===== */
+
+/* Initial: all topics hidden behind center of box */
+body:not(.revealed) .topic {
+    top: 50%;
+    left: 50%;
+    right: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Final positions */
+body.revealed .topic {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* Keep original final positions */
+body.revealed .topic-1 {
+    top: 12vw;
+    left: 5%;
+}
+
+body.revealed .topic-2 {
+    top: 1vw;
+    left: 30%;
+}
+
+body.revealed .topic-3 {
+    top: 1vw;
+    right: 30%;
+    left: auto;
+}
+
+body.revealed .topic-4 {
+    top: 12vw;
+    right: 5%;
+    left: auto;
+}
+/* Revealed state: triggered by JS adding class="revealed" to <body> */
+body.revealed .page-title{
+    bottom: -10vw;
+}
+
+body.revealed .box .play-btn{
+    top: 15vw;
+}
+
+body.revealed .boy{
+    transform: translateX(-50%) scaleY(1);
+}
+

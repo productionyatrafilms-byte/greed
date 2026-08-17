@@ -1,0 +1,430 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title data-lang-key="pranam"></title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="./assets/css/globle.css"
+    />
+
+    <style>
+      body {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden;
+      }
+
+      /* Blurred background image */
+
+      body::before {
+        content: "";
+
+        position: fixed;
+        inset: -1vw;
+
+        background-image: url("./assets/images/bg-5.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+
+        filter: blur(0.5vw);
+
+        z-index: -1;
+      }
+    </style>
+  </head>
+
+  <body class="loaded">
+
+    <!-- Back button -->
+
+    <a
+      href="how-to-overcome.html"
+      class="back-btn"
+    >
+      <span data-lang-key="back">Back</span>
+    </a>
+
+    <!-- Language buttons -->
+
+    <div class="language-container">
+
+      <div class="english active">
+        E
+      </div>
+
+      <div class="hindi">
+        H
+      </div>
+
+      <div class="gujarati">
+        G
+      </div>
+
+    </div>
+
+    <!-- Pranam content -->
+
+    <div class="pranam-container">
+
+      <div class="pranam-img">
+
+        <span data-lang-key="pranam"></span>
+
+        <img
+          src="./assets/images/pranam-img.png"
+          alt=""
+        />
+
+      </div>
+
+      <!-- Home button -->
+
+      <a
+        href="index.html"
+        class="home-btn-1"
+      >
+
+        <span data-lang-key="home"></span>
+
+        <img
+          src="./assets/images/home-btn-1.png"
+          alt=""
+        />
+
+      </a>
+
+    </div>
+
+    <!-- Page-load Pranam audio -->
+
+    <audio
+      id="pranamAudio"
+      src="./assets/audio/pranam.mp3"
+      preload="auto"
+    ></audio>
+
+    <!-- Back button audio -->
+
+    <audio
+      id="backAudio"
+      src="./assets/audio/back-btn.mp3"
+      preload="auto"
+    ></audio>
+
+    <!-- Home button audio -->
+
+    <audio
+      id="homeAudio"
+      src="./assets/audio/game-start.mp3"
+      preload="auto"
+    ></audio>
+
+    <!-- Language audios -->
+
+    <audio
+      id="engAudio"
+      src="./assets/audio/Eng.mpeg"
+      preload="auto"
+    ></audio>
+
+    <audio
+      id="hinAudio"
+      src="./assets/audio/Hin.mpeg"
+      preload="auto"
+    ></audio>
+
+    <audio
+      id="gujAudio"
+      src="./assets/audio/Guj.mpeg"
+      preload="auto"
+    ></audio>
+
+    <script src="./assets/js/app.js"></script>
+
+    <script>
+      document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+          /* =====================================================
+             ELEMENTS
+          ===================================================== */
+
+          const backButton =
+            document.querySelector(".back-btn");
+
+          const homeButton =
+            document.querySelector(".home-btn-1");
+
+          const englishButton =
+            document.querySelector(".english");
+
+          const hindiButton =
+            document.querySelector(".hindi");
+
+          const gujaratiButton =
+            document.querySelector(".gujarati");
+
+          /* =====================================================
+             AUDIO ELEMENTS
+          ===================================================== */
+
+          const pranamAudio =
+            document.getElementById("pranamAudio");
+
+          const backAudio =
+            document.getElementById("backAudio");
+
+          const homeAudio =
+            document.getElementById("homeAudio");
+
+          const englishAudio =
+            document.getElementById("engAudio");
+
+          const hindiAudio =
+            document.getElementById("hinAudio");
+
+          const gujaratiAudio =
+            document.getElementById("gujAudio");
+
+          const allAudios = [
+            pranamAudio,
+            backAudio,
+            homeAudio,
+            englishAudio,
+            hindiAudio,
+            gujaratiAudio
+          ];
+
+          /* =====================================================
+             AUDIO HELPERS
+          ===================================================== */
+
+          function stopAudio(audio) {
+            if (!audio) {
+              return;
+            }
+
+            audio.pause();
+            audio.currentTime = 0;
+          }
+
+          function stopAllAudios() {
+            allAudios.forEach(function (audio) {
+              stopAudio(audio);
+            });
+          }
+
+          function playAudio(audio) {
+            if (!audio) {
+              return;
+            }
+
+            stopAllAudios();
+
+            audio.currentTime = 0;
+
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+              playPromise.catch(function (error) {
+                console.log(
+                  "Audio could not play:",
+                  error
+                );
+              });
+            }
+          }
+
+          /* =====================================================
+             PRANAM AUDIO
+             Attempted only once when the page loads.
+             It is not retried on click, touch, or keydown.
+          ===================================================== */
+
+          function playPranamAudioOnPageLoad() {
+            if (!pranamAudio) {
+              return;
+            }
+
+            pranamAudio.currentTime = 0;
+
+            const playPromise =
+              pranamAudio.play();
+
+            if (playPromise !== undefined) {
+              playPromise.catch(function (error) {
+                console.log(
+                  "Pranam audio autoplay was blocked by the browser:",
+                  error
+                );
+              });
+            }
+          }
+
+          playPranamAudioOnPageLoad();
+
+          /* =====================================================
+             NAVIGATION WITH AUDIO
+          ===================================================== */
+
+          function navigateAfterAudio(
+            event,
+            button,
+            audio,
+            fallbackDuration
+          ) {
+            event.preventDefault();
+
+            if (!button) {
+              return;
+            }
+
+            const destination = button.href;
+
+            let navigationCompleted = false;
+            let fallbackTimer;
+
+            function openDestination() {
+              if (navigationCompleted) {
+                return;
+              }
+
+              navigationCompleted = true;
+
+              clearTimeout(fallbackTimer);
+
+              window.location.href = destination;
+            }
+
+            stopAllAudios();
+
+            if (!audio) {
+              openDestination();
+              return;
+            }
+
+            audio.currentTime = 0;
+
+            audio.addEventListener(
+              "ended",
+              openDestination,
+              { once: true }
+            );
+
+            audio.addEventListener(
+              "error",
+              openDestination,
+              { once: true }
+            );
+
+            fallbackTimer = setTimeout(
+              openDestination,
+              fallbackDuration
+            );
+
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+              playPromise.catch(function (error) {
+                console.log(
+                  "Navigation audio could not play:",
+                  error
+                );
+
+                openDestination();
+              });
+            }
+          }
+
+          /* =====================================================
+             BACK BUTTON
+             Plays back-btn.mp3
+          ===================================================== */
+
+          if (backButton) {
+            backButton.addEventListener(
+              "click",
+              function (event) {
+                navigateAfterAudio(
+                  event,
+                  backButton,
+                  backAudio,
+                  1500
+                );
+              }
+            );
+          }
+
+          /* =====================================================
+             HOME BUTTON
+             Plays game-start.mp3
+          ===================================================== */
+
+          if (homeButton) {
+            homeButton.addEventListener(
+              "click",
+              function (event) {
+                navigateAfterAudio(
+                  event,
+                  homeButton,
+                  homeAudio,
+                  2000
+                );
+              }
+            );
+          }
+
+          /* =====================================================
+             LANGUAGE BUTTON AUDIO
+          ===================================================== */
+
+          if (englishButton) {
+            englishButton.addEventListener(
+              "click",
+              function () {
+                playAudio(englishAudio);
+              }
+            );
+          }
+
+          if (hindiButton) {
+            hindiButton.addEventListener(
+              "click",
+              function () {
+                playAudio(hindiAudio);
+              }
+            );
+          }
+
+          if (gujaratiButton) {
+            gujaratiButton.addEventListener(
+              "click",
+              function () {
+                playAudio(gujaratiAudio);
+              }
+            );
+          }
+
+        }
+      );
+    </script>
+
+  </body>
+</html>
