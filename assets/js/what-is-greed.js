@@ -243,6 +243,8 @@ function initScene() {
             );
         }
 
+        video.preload = "auto";
+
         const playPromise = video.play();
 
         if (playPromise !== undefined) {
@@ -737,6 +739,8 @@ function initScene() {
             if (!video) {
                 return;
             }
+
+            video.preload = "auto";
 
             const playPromise = video.play();
 

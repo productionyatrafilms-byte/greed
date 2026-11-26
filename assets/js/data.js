@@ -1,7 +1,8 @@
-{
+window.greedData = {
   "English": {
     "title": "GREED",
     "play": "Lets play",
+    "play-again": "Lets play again",
     "title-1": "What is Greed?",
     "title-2": "Why are we Greedy for?",
     "title-3": "Disadvantages of Greed:",
@@ -45,6 +46,7 @@
   "Hindi": {
     "title": "लालच",
     "play": "आओ खेलें",
+    "play-again": "फिर से खेलें",
     "title-1": "लालच किसे कहते हैं?",
     "title-2": "हम किन चीजों के लिए लालच करते हैं?",
     "title-3": "लालच के नुकसान:",
@@ -90,6 +92,7 @@
   "Gujarati": {
     "title": "લોભ",
     "play": "ચાલો રમીએ",
+    "play-again": "ફરી રમીએ",
     "title-1": "લોભ શું છે?",
     "title-2": "આપણે કઈ વસ્તુઓ માટે લોભ કરીએ છીએ?",
     "title-3": "લોભના ગેરફાયદા:",
@@ -131,4 +134,4 @@
     "slide-4.5": "બીમાર પશુઓની સારવાર કરવી",
     "slide-4.6": "બીમાર વ્યક્તિઓની મદદ કરવી"
   }
-}
+};

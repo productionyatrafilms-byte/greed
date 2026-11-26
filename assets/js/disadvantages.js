@@ -678,6 +678,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 const playPromise =
+                    activeVideo.preload = "auto";
                     activeVideo.play();
 
                 if (playPromise !== undefined) {
@@ -1018,6 +1019,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 if (activeVideo) {
                     const playPromise =
+                        activeVideo.preload = "auto";
                         activeVideo.play();
 
                     if (playPromise !== undefined) {

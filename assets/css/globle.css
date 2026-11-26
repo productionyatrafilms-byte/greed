@@ -327,11 +327,21 @@ body[data-lang="gu"] .page-title span {
     box-shadow: 0 0.25vw 0.1vw 0.15vw #C65612;
     color: #F22121;
     width: 14.5vw;
-    padding: 0.4vw 0;
-    padding-left: 2vw;
+    padding: 0.4vw 0.6vw 0.4vw 2.4vw;
     border-radius: 1vw;
-    -webkit-text-stroke: 0.05vw black;
-    text-shadow: 0 0.25vw 0.1vw black;
+    -webkit-text-stroke: 0 !important;
+    paint-order: normal;
+    text-shadow: none !important;
+
+    /* subpoint names: long titles wrap to two lines inside a fixed-height pill */
+    box-sizing: border-box;
+    height: 3.8vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.15vw;
+    line-height: 1.2;
 
     pointer-events: none;
 }

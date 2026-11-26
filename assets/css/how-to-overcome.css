@@ -813,6 +813,15 @@ body.level-complete .scene-progress {
     transition: transform 0.3s ease;
 }
 
+/* longer label: "Lets play again" */
+.buttons a.back-to-home {
+    width: 16vw;
+}
+
+.buttons a.back-to-home span {
+    font-size: 1.7vw;
+}
+
 .buttons a:hover {
     transform: scale(1.08);
 }

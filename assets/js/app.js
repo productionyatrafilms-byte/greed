@@ -169,16 +169,7 @@ function isPageRefresh() {
 window.addEventListener(
   "DOMContentLoaded",
   function () {
-    fetch("./assets/json/data.json")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(
-            `Unable to load translations: ${response.status}`
-          );
-        }
-
-        return response.json();
-      })
+    Promise.resolve(window.greedData)
       .then((data) => {
         translations = data;
 
