@@ -13,94 +13,22 @@
 
     <link
       rel="stylesheet"
-      href="./fontawesome/css/all.min.css"
+      href="./assets/css/globle.css"
     />
 
     <link
       rel="stylesheet"
-      href="./assets/css/globle.css"
+      href="./assets/css/pranam.css"
     />
 
-    <style>
-      body {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        overflow-x: hidden;
-      }
-
-      /* Blurred background image */
-
-      body::before {
-        content: "";
-
-        position: fixed;
-        inset: -1vw;
-
-        background-image: url("./assets/images/bg-5.png");
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: cover;
-
-        filter: blur(0.5vw);
-
-        z-index: -1;
-      }
-
-      /* ---- Pranam video: circle + rounded video box (same as ratribhojan-tyag) ---- */
-      .pranam-img .pranam-video {
-        position: absolute;
-        left: 51%;
-        top: 48.3%;
-        width: 72%;
-        height: auto;
-        aspect-ratio: 1 / 1;
-        transform: translate(-50%, -50%);
-        border-radius: 50%;
-        background: #fff;
-        box-shadow: 0 0 0 0.45vw #CC5D0A;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        padding: 0;
-        z-index: 5;
-      }
-
-      .pranam-img .pranam-video video {
-        width: 76%;
-        height: auto;
-        aspect-ratio: 415 / 464;
-        object-fit: cover;
-        border-radius: 7.526vw;
-        background: #fff;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
-        -webkit-mask-composite: source-in;
-        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
-        mask-composite: intersect;
-      }
-
-      /* ---- Back button: prev-btn.png image ---- */
-      .back-btn {
-        width: 5vw;
-        height: auto;
-        background: none;
-        line-height: 0;
-      }
-
-      .back-btn img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      .back-btn:hover {
-        transform: scale(1.1);
-      }
-    </style>
   </head>
 
   <body class="loaded">
+
+<div class="main-container">
+<div class="stage">
+
+    <img class="stage-spacer" src="./assets/images/stage-spacer.png" alt="">
 
     <!-- Back button -->
 
@@ -165,6 +93,9 @@
 
     </div>
 
+</div>
+</div>
+
     <!-- Page-load Pranam audio -->
 
     <audio
@@ -211,7 +142,6 @@
 
     <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
-    <script src="./assets/js/djp.js"></script>
 
     <script>
       document.addEventListener(

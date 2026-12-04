@@ -42,8 +42,55 @@
     font-display: swap;
 }
 
+html,
 body {
-    padding: 1vw;
+    height: auto;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden auto;
+
+    /* fills any extra space above the stage on tall screens */
+    background-color: #D1595B;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Stage: everything inside is sized in vw / %, 16:9 frame */
+
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+    overflow: hidden;
+}
+
+.stage-spacer {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.stage > * {
+    line-height: normal;
+}
+
+/* Keep the shared fixed language switcher inside the stage */
+
+.stage .language-container {
+    position: absolute;
 }
 
 .back{
@@ -73,14 +120,14 @@ body {
 }
 
 main {
-    position: relative;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     background-image: url('../../assets/images/B\ G\ 1.png');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    background-attachment: fixed;
     overflow: hidden;
 }
 
@@ -165,8 +212,9 @@ main {
     height: 10vw;
     width: 80vw;
     text-align: center;
-    transition: opacity 3s ease, bottom 1s ease;
-    transform: translateX(-50%);
+    transition: opacity 3s ease, bottom 1s ease, transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: translateX(-50%) scale(0);
+    transform-origin: center bottom;
     background-image: url("../../assets/images/lable.png");
     background-position: center;
     background-size: contain;
@@ -195,12 +243,60 @@ main {
 .boy{
     position: absolute;
     left:50%;
-    transform: translateX(-50%) scaleY(0);
+    transform: translateX(-50%) scale(0);
     transform-origin: bottom center;
     bottom:-3.9vw;
     width:25vw;
-    transition: transform 1s ease 0.5s; /* delay: 1s = page-title's move duration */
+    transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s; /* scale-up with a small overshoot */
     z-index: 10;
+}
+
+.boy .boy-body {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- Head (face.png / facehover.png) ----------
+   Sits on top of the headless body. Matches the Figma frames:
+   normal  -> head lower, chin tucked behind the hands
+   hover   -> eyes look down and the head rises ~1vw            */
+
+.boy .boy-head {
+    position: absolute;
+    left: 26.4%;
+    top: -16.2%;
+    width: 47.2%;
+    clip-path: inset(0 0 7% 0);
+    transition:
+        top 0.35s ease,
+        clip-path 0.35s ease;
+}
+
+.boy .boy-head img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.boy .boy-head .face-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.box .play-btn:hover ~ .sub-container .boy-head {
+    top: -21.7%;
+    clip-path: inset(0 0 0 0);
+}
+
+.box .play-btn:hover ~ .sub-container .face-normal {
+    opacity: 0;
+}
+
+.box .play-btn:hover ~ .sub-container .face-hover {
+    opacity: 1;
 }
 
 .topic {
@@ -253,22 +349,22 @@ main {
 
 .topic-1{
     top: 12vw;
-    left: 5%;
+    left: 12%;
 }
 
 .topic-2{
-    top: 1vw;
-    left: 28%;
+    top: 5vw;
+    left: 33%;
 }
 
 .topic-3{
-    top: 1vw;
-    right: 28%;
+    top: 5vw;
+    right: 33%;
 }
 
 .topic-4{
     top: 12vw;
-    right: 5%;
+    right: 12%;
 }
 
 .lable{
@@ -276,10 +372,78 @@ main {
     top:1vw;
     left:50%;
     transform: translateX(-50%);
-    width: 14%;
+    width: 13.52vw;
     height: auto;
+}
+
+/* Bubble outline drawn in CSS (bubble.png is an empty image) */
+
+.lable {
+    height: 3vw;
+    box-sizing: border-box;
+    border: 0.1vw solid #ffffff;
+    border-radius: 0.8vw;
+}
+
+/* tail */
+
+.lable::after {
+    content: "";
+    position: absolute;
+    left: 58%;
+    top: 100%;
+    width: 0.8vw;
+    height: 0.6vw;
+    background: #ffffff;
+    clip-path: polygon(0 0, 100% 0, 25% 100%);
+}
+
+/* Row is the same size as the bubble (338 x 75), centred in it */
+
+.lable .lable-row {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+}
+
+.lable .lable-a {
     display: block;
-    object-fit: contain;
+    width: 9.4vw;
+    height: auto;
+}
+
+/* Result plate: hidden at first, slides in (and pushes the row left) */
+
+.lable .lable-b {
+    max-width: 0;
+    margin-left: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        max-width 0.9s ease 0.4s,
+        margin-left 0.9s ease 0.4s,
+        opacity 0.6s ease 0.4s;
+}
+
+.lable .lable-b img {
+    display: block;
+    width: 3.8vw;
+    height: auto;
+    transform: translateX(-100%);
+    transition: transform 0.9s ease 0.4s;
+}
+
+body.revealed .lable .lable-b {
+    max-width: 3.8vw;
+    margin-left: 0.32vw;
+    opacity: 1;
+}
+
+body.revealed .lable .lable-b img {
+    transform: translateX(0);
 }
 
 /* ===== Intro animation states ===== */
@@ -306,28 +470,29 @@ body.revealed .topic {
 /* Keep original final positions */
 body.revealed .topic-1 {
     top: 12vw;
-    left: 5%;
+    left: 12%;
 }
 
 body.revealed .topic-2 {
-    top: 1vw;
-    left: 30%;
+    top: 5vw;
+    left: 33%;
 }
 
 body.revealed .topic-3 {
-    top: 1vw;
-    right: 30%;
+    top: 5vw;
+    right: 33%;
     left: auto;
 }
 
 body.revealed .topic-4 {
     top: 12vw;
-    right: 5%;
+    right: 12%;
     left: auto;
 }
 /* Revealed state: triggered by JS adding class="revealed" to <body> */
 body.revealed .page-title{
     bottom: -10vw;
+    transform: translateX(-50%) scale(1);
 }
 
 body.revealed .box .play-btn{
@@ -335,6 +500,6 @@ body.revealed .box .play-btn{
 }
 
 body.revealed .boy{
-    transform: translateX(-50%) scaleY(1);
+    transform: translateX(-50%) scale(1);
 }
 

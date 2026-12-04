@@ -24,6 +24,11 @@
 
 <body>
 
+<div class="main-container">
+<div class="stage">
+
+    <img class="stage-spacer" src="./assets/images/stage-spacer.png" alt="">
+
     <!-- Home button -->
 
     <a class="home-btn" href="index.html">
@@ -356,6 +361,9 @@
 
     </div>
 
+</div>
+</div>
+
     <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
     <script src="./assets/js/how-to-overcome.js"></script>
@@ -464,12 +472,13 @@
             ===================================================== */
 
             const body = document.body;
+            const stage = document.querySelector(".stage");
 
             let walkingAudioPlayed = false;
 
             function isBackgroundTransition(event) {
                 return (
-                    event.target === body &&
+                    event.target === stage &&
                     (
                         event.propertyName ===
                             "background-position" ||
@@ -483,7 +492,7 @@
                 );
             }
 
-            body.addEventListener(
+            stage.addEventListener(
                 "transitionrun",
                 function (event) {
 

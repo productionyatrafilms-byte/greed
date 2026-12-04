@@ -9,9 +9,42 @@
    BODY AND BACKGROUND
 ===================================================== */
 
+html,
+body {
+    height: auto;
+    min-height: 100%;
+}
+
 body {
     margin: 0;
-    height: 100vh;
+    overflow: hidden auto;
+
+    /* fills any extra space above the stage on tall screens */
+    background-color: #90EEEA;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* =====================================================
+   STAGE
+   Everything is positioned inside .stage in vw / %, so
+   the whole scene scales like a 1920x1080 frame. The page
+   scrolls only when the window is shorter than the stage.
+===================================================== */
+
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    line-height: 0;
     overflow: hidden;
 
     background-image: url("../../assets/images/bg-2.png");
@@ -22,14 +55,31 @@ body {
     transition: background-position 4s ease;
 }
 
+.stage-spacer {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.stage > * {
+    line-height: normal;
+}
+
+/* Keep the shared fixed buttons inside the stage */
+
+.stage .home-btn,
+.stage .language-container {
+    position: absolute;
+}
+
 /* Background positions */
 
-body.bg-start,
-body.scene-1 {
+body.bg-start .stage,
+body.scene-1 .stage {
     background-position: -100vw center;
 }
 
-body.scene-2 {
+body.scene-2 .stage {
     background-position: -180vw center;
 }
 
@@ -67,7 +117,7 @@ body.boy-out .boy {
 ===================================================== */
 
 .page-title {
-    position: fixed;
+    position: absolute;
 
     top: 2vw;
     left: 50%;
@@ -109,7 +159,7 @@ body.boy-out .boy {
 ===================================================== */
 
 .scene-content {
-    position: fixed;
+    position: absolute;
 
     left: 50%;
     bottom: 7vw;
@@ -271,7 +321,7 @@ body.boy-out .boy {
 ===================================================== */
 
 .scene-nav-btn {
-    position: fixed;
+    position: absolute;
 
     bottom: 3vw;
 
@@ -333,7 +383,7 @@ body.boy-out .boy {
 ===================================================== */
 
 .scene-progress {
-    position: fixed;
+    position: absolute;
 
     bottom: 1.2vw;
     left: 50%;
@@ -452,6 +502,6 @@ body.boy-out .boy {
    EXIT BACKGROUND
 ===================================================== */
 
-body.scene-exit {
+body.scene-exit .stage {
     background-position: -240vw center;
 }

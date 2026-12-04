@@ -22,6 +22,16 @@
 </head>
 
 <body>
+
+<div class="main-container">
+<div class="stage">
+
+    <img
+        class="stage-spacer"
+        src="./assets/images/stage-spacer.png"
+        alt=""
+    >
+
     <!-- Home button -->
     <a class="home-btn" href="index.html">
         <img
@@ -456,9 +466,11 @@
         <span class="scene-dot"></span>
     </div>
 
+</div>
+</div>
+
     <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
-    <script src="./assets/js/djp.js"></script>
     <script src="./assets/js/disadvantages.js"></script>
 
     <script>
@@ -540,11 +552,12 @@
             ===================================================== */
 
             const body = document.body;
+            const stageEl = document.querySelector(".stage");
             let walkingAudioPlayed = false;
 
             function isBackgroundTransition(event) {
                 return (
-                    event.target === body &&
+                    event.target === stageEl &&
                     (
                         event.propertyName === "background-position" ||
                         event.propertyName === "background-position-x" ||
@@ -553,7 +566,7 @@
                 );
             }
 
-            body.addEventListener("transitionrun", function (event) {
+            stageEl.addEventListener("transitionrun", function (event) {
                 if (!isBackgroundTransition(event)) {
                     return;
                 }

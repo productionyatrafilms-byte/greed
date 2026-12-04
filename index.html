@@ -13,6 +13,11 @@
 
 <body>
 
+<div class="main-container">
+<div class="stage">
+
+    <img class="stage-spacer" src="./assets/images/stage-spacer.png" alt="">
+
     <!-- <a class="home-button home-btn" href="index.html">
         <img src="./assets/images/home-btn.png" alt="" />
     </a> -->
@@ -29,11 +34,26 @@
 
     <main>
 
-        <img
-            class="lable"
-            src="./assets/images/lable-1.png"
-            alt=""
-        >
+        <!--
+            Speech bubble: first "2 plate + 1 =", then the 3-laddoo
+            plate slides in when the stars come out.
+        -->
+        <div class="lable">
+            <div class="lable-row">
+                <img
+                    class="lable-a"
+                    src="./assets/images/ladoos-a.png"
+                    alt=""
+                >
+
+                <div class="lable-b">
+                    <img
+                        src="./assets/images/ladoos-b.png"
+                        alt=""
+                    >
+                </div>
+            </div>
+        </div>
 
         <div class="container">
             <div class="box">
@@ -62,11 +82,27 @@
                         <span data-lang-key="title"></span>
                     </div>
 
-                    <img
-                        class="boy"
-                        src="./assets/images/boy.png"
-                        alt=""
-                    />
+                    <div class="boy">
+                        <img
+                            class="boy-body"
+                            src="./assets/images/boy.png"
+                            alt=""
+                        />
+
+                        <!-- Head: face.png normally, facehover.png on "Lets play" hover -->
+                        <div class="boy-head">
+                            <img
+                                class="face-normal"
+                                src="./assets/images/face.png"
+                                alt=""
+                            />
+                            <img
+                                class="face-hover"
+                                src="./assets/images/facehover.png"
+                                alt=""
+                            />
+                        </div>
+                    </div>
 
                 </div>
 
@@ -171,9 +207,11 @@
 
     </main>
 
+</div>
+</div>
+
     <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
-    <script src="./assets/js/djp.js"></script>
 
     <script>
         window.addEventListener("DOMContentLoaded", function () {

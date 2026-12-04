@@ -1,3 +1,35 @@
+/* =====================================================
+   BOY WALK / STAND SWITCH
+   Moving  -> boy-walk.gif (restarted from frame 1)
+   Standing -> boy-2.png
+===================================================== */
+
+const BOY_STAND_SRC = "./assets/images/boy-2.png";
+const BOY_WALK_SRC = "./assets/images/boy-walk.gif";
+
+[BOY_STAND_SRC, BOY_WALK_SRC].forEach(function (src) {
+    new Image().src = src;
+});
+
+let boyIsWalking = false;
+
+function setBoyWalking(isWalking) {
+    const boyImg = document.querySelector(".boy");
+
+    if (!boyImg || boyIsWalking === isWalking) {
+        return;
+    }
+
+    boyIsWalking = isWalking;
+
+    boyImg.setAttribute(
+        "src",
+        isWalking
+            ? BOY_WALK_SRC + "?t=" + Date.now()
+            : BOY_STAND_SRC
+    );
+}
+
 /*
  * Reload the complete page when returning through
  * the browser Back button.
@@ -55,7 +87,19 @@ window.addEventListener("load", function () {
         body.classList.add("hide-lift");
 
         setTimeout(function () {
+            /*
+             * The boy walks out and the background starts
+             * scrolling at the same moment, so he never stops
+             * and starts again. He stands when the 4s move ends.
+             */
+            setBoyWalking(true);
+
             body.classList.add("boy-in");
+            body.classList.add("bg-start");
+
+            setTimeout(function () {
+                initScene();
+            }, 4000);
         }, 650);
     }
 
@@ -80,46 +124,6 @@ window.addEventListener("load", function () {
      */
     setTimeout(completeLiftEntrance, 2800);
 
-    let boyMovementCompleted = false;
-
-    function completeBoyMovement() {
-        if (boyMovementCompleted) {
-            return;
-        }
-
-        boyMovementCompleted = true;
-
-        body.classList.add("bg-start");
-
-        setTimeout(function () {
-            initScene();
-        }, 4000);
-    }
-
-    boy.addEventListener(
-        "transitionend",
-        function handleBoyTransition(event) {
-            if (event.propertyName !== "left") {
-                return;
-            }
-
-            if (!body.classList.contains("boy-in")) {
-                return;
-            }
-
-            boy.removeEventListener(
-                "transitionend",
-                handleBoyTransition
-            );
-
-            completeBoyMovement();
-        }
-    );
-
-    /*
-     * Fallback in case transitionend does not fire.
-     */
-    setTimeout(completeBoyMovement, 5200);
 });
 
 /* =====================================================
@@ -128,6 +132,9 @@ window.addEventListener("load", function () {
 
 function initScene() {
     const body = document.body;
+
+    // Intro move is done: boy stands.
+    setBoyWalking(false);
 
     const scenes = [
         document.querySelector(".scene-content-1"),
@@ -466,6 +473,7 @@ function initScene() {
         }
 
         isMoving = true;
+        setBoyWalking(true);
 
         clearTimeout(revealTimer);
         clearTimeout(movementTimer);
@@ -493,6 +501,7 @@ function initScene() {
         movementTimer = setTimeout(function () {
             currentScene = sceneNumber;
             isMoving = false;
+            setBoyWalking(false);
 
             progress.classList.remove("moving");
 

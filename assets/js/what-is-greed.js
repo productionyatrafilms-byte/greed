@@ -515,8 +515,10 @@ function initScene() {
          * No background transition will run here.
          */
 
-        body.style.transition = "none";
-        body.style.backgroundPosition =
+        const stageEl = document.querySelector(".stage");
+
+        stageEl.style.transition = "none";
+        stageEl.style.backgroundPosition =
             "-230vw center";
 
         /*
@@ -524,7 +526,7 @@ function initScene() {
          * background position before moving the boy.
          */
 
-        void body.offsetWidth;
+        void stageEl.offsetWidth;
 
         requestAnimationFrame(function () {
             requestAnimationFrame(function () {

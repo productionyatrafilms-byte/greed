@@ -9,21 +9,43 @@
    GLOBAL
    ===================================================== */
 
-html {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+html,
+body {
+    height: auto;
+    min-height: 100%;
 }
 
 body {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    min-height: 100vh;
     margin: 0;
     padding: 0;
+    overflow: hidden auto;
+
+    /* fills any extra space above the stage on tall screens */
+    background-color: #35293c;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* =====================================================
+   STAGE
+   Everything is positioned inside .stage in vw / %, so
+   the whole scene scales like a 1920x1080 frame. The page
+   scrolls only when the window is shorter than the stage.
+   ===================================================== */
+
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    line-height: 0;
     overflow: hidden;
 
     background-image: url("../../assets/images/bg-4.png");
@@ -31,14 +53,24 @@ body {
     background-position: -77vw center;
     background-size: auto 100%;
 
-    transition: background-position 4s ease;
+    transition: background-position 4s linear;
 }
 
-@supports (height: 100dvh) {
-    body {
-        height: 100dvh;
-        min-height: 100dvh;
-    }
+.stage-spacer {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.stage > * {
+    line-height: normal;
+}
+
+/* Keep the shared fixed buttons inside the stage */
+
+.stage .home-btn,
+.stage .language-container {
+    position: absolute;
 }
 
 img {
@@ -50,41 +82,41 @@ img {
    BACKGROUND POSITIONS
    ===================================================== */
 
-body.bg-start {
+body.bg-start .stage {
     background-position: -77vw center;
 }
 
-body.bg-after-boy,
-body.scene-1 {
+body.bg-after-boy .stage,
+body.scene-1 .stage {
     background-position: -87vw center;
 }
 
-body.scene-2 {
+body.scene-2 .stage {
     background-position: -167vw center;
 }
 
-body.scene-3 {
+body.scene-3 .stage {
     background-position: -247vw center;
 }
 
-body.scene-4 {
+body.scene-4 .stage {
     background-position: -327vw center;
 }
 
-body.scene-5 {
+body.scene-5 .stage {
     background-position: -407vw center;
 }
 
-body.scene-6 {
+body.scene-6 .stage {
     background-position: -487vw center;
 }
 
-body.scene-7 {
+body.scene-7 .stage {
     background-position: -567vw center;
 }
 
-body.scene-8,
-body.final-exit {
+body.scene-8 .stage,
+body.final-exit .stage {
     background-position: -647vw center;
 }
 
@@ -93,7 +125,7 @@ body.final-exit {
    ===================================================== */
 
 .pope {
-    position: fixed;
+    position: absolute;
     width: 12vw;
     top: 0;
     left: 1vw;
@@ -134,8 +166,9 @@ body.final-exit .pope {
  * speed, distance and animation frame.
  */
 .lift-moving-group {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
 
     width: 100%;
     height: 100%;
@@ -159,7 +192,7 @@ body.final-exit .pope {
 body.bucket-up .lift-moving-group {
     transform: translate3d(
         0,
-        calc(-100vh + 15vw),
+        calc(-56.25vw + 15vw),
         0
     );
 }
@@ -171,7 +204,7 @@ body.bucket-up .lift-moving-group {
 .boy {
     position: absolute;
 
-    width: 9vw;
+    width: 10.7vw;
 
     left: 1vw;
     top: 0;
@@ -190,7 +223,7 @@ body.bucket-up .lift-moving-group {
  * Boy enters from the top.
  */
 body.boy-in .boy {
-    top: calc(100vh - 20vw - 3vw);
+    top: calc(56.25vw - 20vw - 3.65vw);
 }
 
 /*
@@ -198,13 +231,26 @@ body.boy-in .boy {
  */
 body.boy-move .boy {
     left: 15vw;
+
+    /*
+     * Walk to the spot over the same 4s as the background
+     * scroll, at the same constant speed, so walking and
+     * scrolling start and stop together.
+     */
+    transition:
+        top 1.5s ease,
+        left 4s linear;
 }
 
 /*
  * Boy moves to the lift position on the final scene.
  */
 body.final-exit .boy {
-    left: calc(100vw - 9vw - 4.5vw);
+    transition:
+        top 1.5s ease,
+        left 1.2s ease;
+
+    left: calc(100% - 10.7vw - 3.65vw);
 }
 
 /*
@@ -224,7 +270,7 @@ body.boy-at-lift .boy {
     width: 15vw;
 
     right: 2vw;
-    top: calc(100vh - 10vw);
+    top: calc(56.25vw - 10vw);
 
     z-index: 30;
 
@@ -261,8 +307,9 @@ body.final-exit .bucket {
    ===================================================== */
 
 .lift {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
 
     width: 100%;
     height: 100%;
@@ -317,7 +364,7 @@ body.final-exit .stand {
    ===================================================== */
 
 .page-title {
-    position: fixed;
+    position: absolute;
 
     top: 2vw;
     left: 50%;
@@ -357,8 +404,9 @@ body.final-exit .stand {
    ===================================================== */
 
 .scene-world {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
 
     width: 100%;
     height: 100%;
@@ -369,13 +417,21 @@ body.final-exit .stand {
 
     pointer-events: none;
 
-    transform: translateX(-55vw);
+    transform: translateX(-45vw);
 
     transition:
-        transform 4s ease;
+        transform 4s linear;
 }
 
-body.bg-start .scene-world,
+/*
+ * The background starts 10vw earlier (-77vw) than scene 1 (-87vw).
+ * The scene world starts 10vw earlier too (-45vw), so the arch
+ * stays fixed to the background art while it slides.
+ */
+body.bg-start .scene-world {
+    transform: translateX(-45vw);
+}
+
 body.bg-after-boy .scene-world,
 body.scene-1 .scene-world {
     transform: translateX(-55vw);
@@ -635,7 +691,7 @@ video {
    ===================================================== */
 
 .scene-nav-btn {
-    position: fixed;
+    position: absolute;
 
     bottom: 3vw;
 
@@ -711,7 +767,7 @@ body.final-exit .scene-nav-btn {
    ===================================================== */
 
 .scene-progress {
-    position: fixed;
+    position: absolute;
 
     bottom: 1.2vw;
     left: 50%;
@@ -845,18 +901,4 @@ body.final-exit .scene-progress {
     cursor: default;
     pointer-events: none;
     opacity: 0.65;
-}
-
-/* =====================================================
-   SMALL VIEWPORT
-   ===================================================== */
-
-@media (max-aspect-ratio: 16 / 10) {
-    .scene-content {
-        height: min(45vw, 78vh);
-    }
-
-    .scene-box video {
-        width: min(42vw, 74vh);
-    }
 }

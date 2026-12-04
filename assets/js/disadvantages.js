@@ -1,3 +1,43 @@
+/* =====================================================
+   BOY WALK / STAND SWITCH
+   Moving  -> boy-walk.gif (restarted from frame 1)
+   Standing -> boy-2.png
+===================================================== */
+
+const BOY_STAND_SRC = "./assets/images/boy-2.png";
+const BOY_WALK_SRC = "./assets/images/boy-walk.gif";
+
+[BOY_STAND_SRC, BOY_WALK_SRC].forEach(function (src) {
+    new Image().src = src;
+});
+
+let boyIsWalking = false;
+
+/*
+ * Intro walk: the boy walks to his spot over the same 4s as the
+ * background scroll and stands when the scenes start.
+ */
+function walkBoyToSpot() {
+    setBoyWalking(true);
+}
+
+function setBoyWalking(isWalking) {
+    const boyImg = document.querySelector(".boy");
+
+    if (!boyImg || boyIsWalking === isWalking) {
+        return;
+    }
+
+    boyIsWalking = isWalking;
+
+    boyImg.setAttribute(
+        "src",
+        isWalking
+            ? BOY_WALK_SRC + "?t=" + Date.now()
+            : BOY_STAND_SRC
+    );
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     const body = document.body;
     const boy = document.querySelector(".boy");
@@ -316,6 +356,7 @@ document.addEventListener("DOMContentLoaded", function () {
                      * his regular scene position.
                      */
                     body.classList.add("boy-move");
+                    walkBoyToSpot();
 
                     /*
                      * Start the first background movement.
@@ -360,6 +401,7 @@ document.addEventListener("DOMContentLoaded", function () {
                      * Boy and bucket now move upward
                      * at exactly the same moment.
                      */
+                    setBoyWalking(false);
                     startLiftMovement();
                 }
             }
@@ -428,6 +470,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sceneStarted = true;
         isMoving = false;
         currentScene = 0;
+        setBoyWalking(false);
 
         hidePagesMenu();
 
@@ -572,10 +615,14 @@ document.addEventListener("DOMContentLoaded", function () {
             progressBar.classList.add("moving");
         }
 
+        setBoyWalking(true);
+
         updateBackground();
         updateProgressBar();
 
         movementTimeout = setTimeout(function () {
+            setBoyWalking(false);
+
             sceneContents.forEach(
                 function (scene, index) {
                     scene.classList.remove(
@@ -819,6 +866,7 @@ document.addEventListener("DOMContentLoaded", function () {
          * 4. Moves the boy to the lift.
          */
         body.classList.add("final-exit");
+        setBoyWalking(true);
 
         /*
          * Fallback in case the boy's left transition
@@ -835,6 +883,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         "boy-at-lift"
                     );
 
+                    setBoyWalking(false);
                     startLiftMovement();
                 }
             },
@@ -968,6 +1017,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             body.classList.add("boy-in");
             body.classList.add("boy-move");
+            walkBoyToSpot();
 
             body.classList.remove("bg-start");
 

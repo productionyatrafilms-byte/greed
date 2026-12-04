@@ -13,7 +13,47 @@ window.addEventListener("pageshow", function (event) {
    INITIAL BOY AND BACKGROUND ANIMATION
 ===================================================== */
 
-window.addEventListener("load", function () {
+/* =====================================================
+   BOY WALK / STAND SWITCH
+   Moving  -> boy-walk.gif
+   Standing -> boy-2.png
+===================================================== */
+
+const BOY_STAND_SRC = "./assets/images/boy-2.png";
+const BOY_WALK_SRC = "./assets/images/boy-walk.gif";
+
+[BOY_STAND_SRC, BOY_WALK_SRC].forEach(function (src) {
+    new Image().src = src;
+});
+
+// The HTML starts with the walk gif already in place.
+let boyIsWalking = true;
+
+function setBoyWalking(isWalking) {
+    const boyImg = document.querySelector(".boy");
+
+    if (!boyImg || boyIsWalking === isWalking) {
+        return;
+    }
+
+    boyIsWalking = isWalking;
+
+    if (isWalking) {
+        /*
+         * A unique query string forces the browser to start
+         * the gif from its first frame every time the boy
+         * starts walking, instead of joining it mid-cycle.
+         */
+        boyImg.setAttribute(
+            "src",
+            BOY_WALK_SRC + "?t=" + Date.now()
+        );
+    } else {
+        boyImg.setAttribute("src", BOY_STAND_SRC);
+    }
+}
+
+function startIntro() {
     const body = document.body;
     const boy = document.querySelector(".boy");
     const pages = document.querySelector(".pages");
@@ -36,55 +76,64 @@ window.addEventListener("load", function () {
      * Start the boy entrance animation.
      */
 
+    setBoyWalking(true);
+
+    /*
+     * The boy slides in and the background starts scrolling
+     * at the same moment, so he never stops and starts again.
+     * He stands only when the whole 4s intro move ends.
+     */
+
     requestAnimationFrame(function () {
         requestAnimationFrame(function () {
             body.classList.add("boy-in");
+            body.classList.add("bg-start");
+
+            setTimeout(function () {
+                initScene();
+            }, 4000);
         });
     });
+}
 
-    let boyEntranceCompleted = false;
+/*
+ * Start the intro as soon as the walk gif has loaded, instead of
+ * waiting for the whole page (videos, audio) to finish loading.
+ * Otherwise the gif plays in place first and the boy slides later.
+ */
 
-    function completeBoyEntrance() {
-        if (boyEntranceCompleted) {
+(function waitForBoyAndStart() {
+    let started = false;
+
+    function begin() {
+        if (started) {
             return;
         }
 
-        boyEntranceCompleted = true;
-
-        /*
-         * Start moving the background after the boy
-         * reaches his position.
-         */
-
-        body.classList.add("bg-start");
-
-        setTimeout(function () {
-            initScene();
-        }, 4000);
+        started = true;
+        startIntro();
     }
 
-    boy.addEventListener(
-        "transitionend",
-        function boyMoveDone(event) {
-            if (event.propertyName !== "left") {
-                return;
-            }
+    function checkBoy() {
+        const boyImg = document.querySelector(".boy");
 
-            boy.removeEventListener(
-                "transitionend",
-                boyMoveDone
-            );
+        if (!boyImg || (boyImg.complete && boyImg.naturalWidth > 0)) {
+            begin();
+        } else {
+            boyImg.addEventListener("load", begin, { once: true });
+            boyImg.addEventListener("error", begin, { once: true });
 
-            completeBoyEntrance();
+            // Safety net if the gif never reports.
+            setTimeout(begin, 2000);
         }
-    );
+    }
 
-    /*
-     * Fallback in case transitionend does not fire.
-     */
-
-    setTimeout(completeBoyEntrance, 1500);
-});
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", checkBoy);
+    } else {
+        checkBoy();
+    }
+})();
 
 /* =====================================================
    SCENE SYSTEM
@@ -92,6 +141,9 @@ window.addEventListener("load", function () {
 
 function initScene() {
     const body = document.body;
+
+    // Entrance and first background move are done: boy stands.
+    setBoyWalking(false);
 
     const scenes = [
         document.querySelector(".scene-content-1"),
@@ -463,6 +515,7 @@ function initScene() {
         }
 
         isMoving = true;
+        setBoyWalking(true);
 
         clearTimeout(revealTimer);
         clearTimeout(movementTimer);
@@ -495,6 +548,7 @@ function initScene() {
         movementTimer = setTimeout(function () {
             currentScene = sceneNumber;
             isMoving = false;
+            setBoyWalking(false);
 
             enableNavigation();
             showScene(sceneNumber);
@@ -512,6 +566,7 @@ function initScene() {
 
         isMoving = true;
         exitStarted = true;
+        setBoyWalking(true);
 
         clearTimeout(revealTimer);
         clearTimeout(movementTimer);
@@ -548,8 +603,10 @@ function initScene() {
          * Instantly set the final background position.
          */
 
-        body.style.transition = "none";
-        body.style.backgroundPosition =
+        const stageEl = document.querySelector(".stage");
+
+        stageEl.style.transition = "none";
+        stageEl.style.backgroundPosition =
             "-390vw center";
 
         /*
@@ -557,7 +614,7 @@ function initScene() {
          * position immediately.
          */
 
-        void body.offsetWidth;
+        void stageEl.offsetWidth;
 
         requestAnimationFrame(function () {
             requestAnimationFrame(function () {

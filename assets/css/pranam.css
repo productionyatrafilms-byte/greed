@@ -1,0 +1,122 @@
+/* =====================================================
+   BODY AND STAGE
+===================================================== */
+
+html,
+body {
+  height: auto;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden auto;
+
+  /* fills any extra space above the stage on tall screens */
+  background-color: #A04A00;
+  background-image: linear-gradient(90deg, #741F00, #DE7A00 50%, #741F00);
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.main-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stage-spacer {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stage > * {
+  line-height: normal;
+}
+
+/* Blurred background image */
+
+.stage::before {
+  content: "";
+
+  position: absolute;
+  inset: -1vw;
+
+  background-image: url("../images/bg-5.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  filter: blur(0.5vw);
+
+  z-index: -1;
+}
+
+/* Keep the shared fixed language switcher inside the stage */
+
+.stage .language-container {
+  position: absolute;
+}
+
+/* ---- Pranam video: circle + rounded video box (same as ratribhojan-tyag) ---- */
+.pranam-img .pranam-video {
+  position: absolute;
+  left: 51%;
+  top: 48.3%;
+  width: 72%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.45vw #CC5D0A;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 0;
+  z-index: 5;
+}
+
+.pranam-img .pranam-video video {
+  width: 76%;
+  height: auto;
+  aspect-ratio: 415 / 464;
+  object-fit: cover;
+  border-radius: 7.526vw;
+  background: #fff;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ---- Back button: prev-btn.png image ---- */
+.back-btn {
+  width: 5vw;
+  height: auto;
+  background: none;
+  line-height: 0;
+}
+
+.back-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+}
