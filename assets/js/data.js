@@ -21,6 +21,7 @@ window.greedData = {
     "num.2": "2",
     "num.3": "3",
     "num.4": "4",
+    "watch-video": "Watch Video",
     back: "Back",
     completed: "Level completed",
 
@@ -85,6 +86,7 @@ window.greedData = {
     "num.2": "२",
     "num.3": "३",
     "num.4": "४",
+    "watch-video": "वीडियो देखें",
     back: "वापस",
     completed: "स्तर पूर्ण हुआ",
 
@@ -149,6 +151,7 @@ window.greedData = {
     "num.2": "૨",
     "num.3": "૩",
     "num.4": "૪",
+    "watch-video": "વિડિઓ જુઓ",
     back: "પાછળ",
     completed: "સ્તર પૂર્ણ થયું",
 

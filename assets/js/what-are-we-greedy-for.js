@@ -164,6 +164,20 @@ function initScene() {
     const pages =
         document.querySelector(".pages");
 
+    const watchBtn =
+        document.querySelector(".watch-video-btn");
+
+    const extOverlay =
+        document.querySelector(".ext-video-overlay");
+
+    const extVideo =
+        document.querySelector(".ext-video");
+
+    const extClose =
+        document.querySelector(".ext-video-close");
+
+    const WATCH_SCENE = 2;
+
     const progressFills = [
         document.querySelector(
             ".scene-progress-fill-1"
@@ -299,6 +313,10 @@ function initScene() {
 
     function hideAllScenes() {
         clearTimeout(revealTimer);
+
+        if (watchBtn) {
+            watchBtn.classList.remove("visible");
+        }
 
         scenes.forEach(function (scene) {
             scene.classList.remove("active");
@@ -469,6 +487,13 @@ function initScene() {
         selectedScene.classList.add("active");
 
         currentScene = sceneNumber;
+
+        if (watchBtn) {
+            watchBtn.classList.toggle(
+                "visible",
+                sceneNumber === WATCH_SCENE
+            );
+        }
 
         updateProgress(sceneNumber);
         updateNavigationButtons();
@@ -655,6 +680,89 @@ function initScene() {
     showScene(1);
 
     /* =================================================
+       WATCH VIDEO (external video overlay)
+    ================================================= */
+
+    function isExtOpen() {
+        return !!extOverlay &&
+            extOverlay.classList.contains("open");
+    }
+
+    function openExtVideo() {
+        if (!extOverlay || !extVideo || isMoving || exitStarted) {
+            return;
+        }
+
+        // Pause the slide video while the external one plays.
+        const slideVideo =
+            scenes[currentScene - 1].querySelector("video");
+
+        if (slideVideo) {
+            slideVideo.pause();
+        }
+
+        extOverlay.classList.add("open");
+        extOverlay.setAttribute("aria-hidden", "false");
+
+        extVideo.preload = "auto";
+        extVideo.currentTime = 0;
+
+        const playPromise = extVideo.play();
+
+        if (playPromise !== undefined) {
+            playPromise.catch(function () {});
+        }
+    }
+
+    function closeExtVideo() {
+        if (!isExtOpen()) {
+            return;
+        }
+
+        extVideo.pause();
+
+        extOverlay.classList.remove("open");
+        extOverlay.setAttribute("aria-hidden", "true");
+
+        // Resume the slide video if it was showing.
+        const activeScene = scenes[currentScene - 1];
+
+        const sceneBox =
+            activeScene.querySelector(".scene-box");
+
+        const slideVideo =
+            activeScene.querySelector("video");
+
+        if (
+            slideVideo &&
+            sceneBox &&
+            sceneBox.classList.contains("show-video")
+        ) {
+            const playPromise = slideVideo.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(function () {});
+            }
+        }
+    }
+
+    if (watchBtn) {
+        watchBtn.addEventListener("click", openExtVideo);
+    }
+
+    if (extClose) {
+        extClose.addEventListener("click", closeExtVideo);
+    }
+
+    if (extOverlay) {
+        extOverlay.addEventListener("click", function (event) {
+            if (event.target === extOverlay) {
+                closeExtVideo();
+            }
+        });
+    }
+
+    /* =================================================
        NEXT BUTTON
     ================================================= */
 
@@ -765,6 +873,14 @@ function initScene() {
     document.addEventListener(
         "keydown",
         function (event) {
+            if (isExtOpen()) {
+                if (event.key === "Escape") {
+                    closeExtVideo();
+                }
+
+                return;
+            }
+
             if (isMoving || exitStarted) {
                 return;
             }
@@ -803,10 +919,14 @@ function initScene() {
             if (document.hidden) {
                 stopAllVideos();
 
+                if (isExtOpen()) {
+                    extVideo.pause();
+                }
+
                 return;
             }
 
-            if (isMoving || exitStarted) {
+            if (isMoving || exitStarted || isExtOpen()) {
                 return;
             }
 
